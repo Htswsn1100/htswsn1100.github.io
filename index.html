@@ -4462,6 +4462,49 @@ function nextTurn() {
   }
 
   // Ruling-side: Party-out-PM pressure or NPC Opposition No-Confidence Motion!
+  if (!G.isRuling && G.regime?.pmParty && G.regime.pmParty !== G.partyName) {
+    const pmOp = G.otherParties.find(o => o.name === G.regime.pmParty);
+    const rulingNpcSeats = G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
+    // 1. NPC PM Replacement on low approval (ご祝儀相場で支持回復)
+    if (pmOp && G.pmTenureMonths >= 6 && (G.cabinetApproval ?? 40) < 31 && rng() < 0.36) {
+      const oldPm = pmOp.leader || G.regime.pmName;
+      let newPm = `${LAST_NAMES[Math.floor(rng()*LAST_NAMES.length)]} ${FIRST_NAMES[Math.floor(rng()*FIRST_NAMES.length)]}`;
+      if (newPm === oldPm) newPm = `${LAST_NAMES[Math.floor(rng()*LAST_NAMES.length)]} ${FIRST_NAMES[Math.floor(rng()*FIRST_NAMES.length)]}`;
+      const bounce = Number((13.5 + rng() * 6.5).toFixed(1));
+      pmOp.leader = newPm;
+      G.regime.pmName = newPm;
+      G.cabinetApproval = Math.min(68, Number(((G.cabinetApproval ?? 28) + bounce).toFixed(1)));
+      pmOp.support = Math.min(45, Number((pmOp.support + 1.2).toFixed(1)));
+      G.pmTenureMonths = 1;
+      G.lowApprovalStreak = 0;
+      addRichNews(`【号外・NPC与党総理交代】${pmOp.name}の${oldPm}首相が退陣、${newPm}新内閣が発足`, `支持率低迷を打開する刷新人事により、内閣支持率が+${bounce}%急回復（${G.cabinetApproval.toFixed(1)}%）した。`, ['政界新聞「与党が起死回生の総理交代」', 'SNS「#新首相ご祝儀」'], 'special');
+      addChronicle(`与党総理交代：${newPm}`, `${pmOp.name}が${oldPm}氏から${newPm}氏へ首相を交代。`);
+      openSpecialNewsModal({
+        tag: '与党・総理交代劇',
+        headline: `${pmOp.name}、${oldPm}首相から${newPm}新首相へ交代！`,
+        lead: `内閣支持率低迷を受け与党が表紙の掛け替えに踏み切りました。ご祝儀相場により内閣支持率は ${G.cabinetApproval.toFixed(1)}%（+${bounce}%）へ回復しています。`
+      });
+      return;
+    }
+    // 2. NPC Surprise Dissolution when favorable (奇襲解散・衆参ダブル選狙い含む)
+    const snapProb = G.presCountdown <= 3 ? 0.28 : 0.14;
+    if (pmOp && G.dissolveCooldown <= 0 && G.electionCountdown >= 5 && (G.cabinetApproval ?? 40) >= 48 && (pmOp.support >= 25 || rulingNpcSeats >= 233) && rng() < snapProb) {
+      G.dissolveCooldown = 8;
+      G.electionCountdown = 1;
+      const isDoubleSnap = G.presCountdown <= 2;
+      if (isDoubleSnap) G.isDoubleElectionPending = true;
+      addRichNews(`【特別号外・奇襲解散！】${pmOp.leader}首相（${pmOp.name}）が衆議院を電撃解散！`, `高支持率（${(G.cabinetApproval ?? 48).toFixed(1)}%）を背景に野党の準備が整う前の勝負に出た${isDoubleSnap ? '（衆参同時選挙へ突入）' : ''}。`, ['毎日朝刊「大義なき奇襲解散か」', '日経経済新聞「政権が勝負手」'], 'special');
+      addChronicle('電撃・奇襲解散', `${pmOp.name}内閣が高支持率を背景に衆議院を解散。`);
+      SoundFX.play('crisis');
+      openSpecialNewsModal({
+        tag: isDoubleSnap ? '緊急特報｜奇襲・衆参同時解散' : '緊急特報｜与党が奇襲解散',
+        headline: `${pmOp.leader}首相（${pmOp.name}）が衆議院を電撃解散しました！`,
+        lead: `高水準の内閣支持率（${(G.cabinetApproval ?? 48).toFixed(1)}%）を追い風に、与党が奇襲解散に踏み切りました。直ちに選挙戦へ突入します！`,
+        onConfirm: () => { triggerPreElectionCampaign(); renderAll(); }
+      });
+      return;
+    }
+  }
   if (G.isRuling && G.regime.pmParty === G.partyName && G.cabinetApproval < 22 && G.pmTenureMonths >= 6 && rng() < 0.25) {
     openReplacePMModal(true); renderAll(); return;
   }
