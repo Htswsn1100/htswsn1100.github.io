@@ -187,7 +187,7 @@
         </div>
         <div class="glass-card rounded-[3px] p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-sky-400"></i> 衆議院 勢力図（厳密465議席 / 過半数233）</h2>
+            <h2 id="lh-seat-title" class="text-sm font-bold text-slate-200 flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-sky-400"></i> 衆議院 勢力図（465議席 / 過半数233）</h2>
             <div class="flex items-center gap-3 text-xs"><span id="coalition-summary" class="text-slate-300 font-semibold">与党合計: 245議席</span><span id="seat-forecast-badge" class="px-2 py-0.5 rounded bg-sky-900/60 border border-sky-500/40 text-sky-300 font-bold">次期予測: -</span></div>
           </div>
           <div id="seat-bar" class="w-full flex justify-center py-1 bg-[#15120f] border border-[#3a322a] rounded-[3px] overflow-hidden"></div>
@@ -202,7 +202,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <!-- 100% Zero-Sum Poll -->
           <div class="glass-card rounded-[3px] p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-amber-400"></i> 定期世論調査（合計 100%）</h3><span id="poll-date-badge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">最新</span></div>
+            <div class="flex items-center justify-between gap-1 flex-wrap"><h3 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-amber-400"></i> 定期世論調査</h3><div class="flex items-center gap-1"><select id="poll-outlet-select" class="px-1.5 py-0.5 rounded-[2px] bg-[#15120f] border border-[#3a322a] text-[10px] text-[#b8954f]"><option value="avg">全国平均</option><option value="nikkei">日経(経済・保守)</option><option value="mainichi">毎日(リベラル)</option><option value="net">ネット(改革・無党派)</option></select><span id="poll-date-badge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">最新</span></div></div>
             <div id="poll-100-list" class="space-y-2 max-h-56 overflow-y-auto scrollbar-thin pr-1"></div>
             <div class="pt-2 border-t border-slate-800 flex justify-between text-[11px] text-slate-400"><span>無党派（支持政党なし）</span><span id="poll-undecided-val" class="font-bold text-slate-200">24.0%</span></div>
             <div id="poll-multi-indicators" class="pt-2 border-t border-[#3a322a] grid grid-cols-2 gap-1.5 text-[10px]"></div>
@@ -331,7 +331,7 @@
               <p class="text-[11px] text-slate-400">成立見込バッジ・並べ替え・検索で法案を選び「審議へ」を押してください。</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="law-cat-filter" class="px-2.5 py-1.5 rounded-[3px] bg-slate-900 border border-slate-700 text-xs text-white"><option value="all">全分野 (100法案)</option><option value="economy">経済・税制 (20)</option><option value="welfare">福祉・子育て (20)</option><option value="labor">労働・デジタル (20)</option><option value="security">安保・憲法 (20)</option><option value="env">環境・地方・行革 (20)</option></select>
+              <select id="law-cat-filter" class="px-2.5 py-1.5 rounded-[3px] bg-slate-900 border border-slate-700 text-xs text-white"><option value="all">全分野（全法案）</option><option value="economy">経済・税制 (20)</option><option value="welfare">福祉・子育て (20)</option><option value="labor">労働・デジタル (20)</option><option value="security">安保・憲法 (20)</option><option value="env">環境・地方・行革 (20)</option></select>
               <input id="law-search" type="text" placeholder="法案名検索..." class="px-2.5 py-1.5 rounded-[3px] bg-slate-900 border border-slate-700 text-xs text-white w-32" />
               <select id="law-sort" class="px-2.5 py-1.5 rounded-[3px] bg-[#15120f] border border-[#3a322a] text-xs text-[#e5ded3]"><option value="default">並替: 標準</option><option value="pass">並替: 成立見込順</option><option value="support">並替: 支持率効果順</option><option value="fiscal">並替: 歳出順</option></select>
               <select id="law-intensity" class="px-2.5 py-1.5 rounded-[3px] bg-amber-950/60 border border-amber-500/40 text-xs font-bold text-amber-300"><option value="0.7">程度: 控えめ (×0.7)</option><option value="1.0" selected>程度: 標準 (×1.0)</option><option value="1.5">程度: 抜本的 (×1.5)</option></select>
@@ -360,7 +360,7 @@
           </div>
           <div id="upper-seat-bar" class="w-full flex justify-center py-1 bg-[#15120f] border border-[#3a322a] rounded-[3px] overflow-hidden"></div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <button id="upper-campaign-btn" class="p-3 rounded-[3px] bg-slate-900 border border-amber-500/30 hover:border-amber-400 text-left space-y-1"><div class="font-bold text-xs sm:text-sm text-amber-300">参院1人区・全国比例テコ入れ</div><p class="text-[11px] text-slate-400">次期参院選（半数124改選）の獲得予測を強化（行動1 / 300万）</p></button>
+            <button id="upper-campaign-btn" class="p-3 rounded-[3px] bg-slate-900 border border-amber-500/30 hover:border-amber-400 text-left space-y-1"><div class="font-bold text-xs sm:text-sm text-amber-300">参院1人区・全国比例テコ入れ</div><p class="text-[11px] text-slate-400">次期参院選（半数124改選）の獲得予測を強化（行動1 / 1,500万）</p></button>
             <button id="upper-lobby-btn" class="p-3 rounded-[3px] bg-slate-900 border border-sky-500/30 hover:border-sky-400 text-left space-y-1"><div class="font-bold text-xs sm:text-sm text-sky-300">参院会派工作・協力要請</div><p class="text-[11px] text-slate-400">ねじれ解消のため参院他会派から一時賛成票+14を確保（行動1 / 350万）</p></button>
             <button id="upper-censure-btn" class="p-3 rounded-[3px] bg-rose-950/40 border border-rose-500/40 hover:border-rose-400 text-left space-y-1"><div class="font-bold text-xs sm:text-sm text-rose-300">首相問責決議案を提出（参院）</div><p class="text-[11px] text-slate-400">野党が参院過半数時に内閣支持-4.5%・解散圧力をかける（行動1）</p></button>
           </div>
@@ -420,6 +420,29 @@
             <div id="local-gov-box" class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-2 text-xs"></div>
           </div>
         </div>
+        <div id="electoral-sliders-panel" class="glass-card rounded-[3px] p-4 sm:p-5 space-y-3 border border-[#b8954f]/40">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#b8954f] flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4"></i> 選挙制度・定数カスタマイズ（シークバー）</h3>
+              <p class="text-[11px] text-[#9a8f80]">総定数・小選挙区比率・比例阻止条項（閾値）をシークバーで調整し、そのまま制度改正として施行できます。</p>
+            </div>
+            <button id="apply-electoral-sliders-btn" class="px-3 py-1.5 rounded-[3px] bg-[#b8954f] text-[#15120f] text-xs font-bold">この制度の選挙法改正案を国会へ提出 (資本1)</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-1">
+              <div class="flex justify-between"><span class="text-[#9a8f80]">衆議院 総定数</span><strong id="sl-total-val" class="text-[#e5ded3] num">465議席</strong></div>
+              <input id="sl-total-seats" type="range" min="200" max="600" step="5" value="465" class="w-full accent-[#b8954f]" />
+            </div>
+            <div class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-1">
+              <div class="flex justify-between"><span class="text-[#9a8f80]">小選挙区比率</span><strong id="sl-smd-val" class="text-[#e5ded3] num">62% (289区)</strong></div>
+              <input id="sl-smd-ratio" type="range" min="0" max="100" step="2" value="62" class="w-full accent-[#b8954f]" />
+            </div>
+            <div class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-1">
+              <div class="flex justify-between"><span class="text-[#9a8f80]">比例阻止条項 (閾値)</span><strong id="sl-thresh-val" class="text-[#e5ded3] num">0% (制限なし)</strong></div>
+              <input id="sl-pr-thresh" type="range" min="0" max="10" step="1" value="0" class="w-full accent-[#b8954f]" />
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 4: 289 INDEPENDENT DISTRICTS, CANDIDATE PLACEMENT & LOBBIES -->
@@ -473,6 +496,21 @@
       <section id="tab-diplomacy" class="tab-panel hidden space-y-6">
         <div class="glass-card rounded-[3px] p-4 sm:p-5 space-y-2"><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 text-emerald-400"></i> 他党交渉・連立協定書・選挙連合・リーク工作</h2><p class="text-xs text-slate-400">連立参加には「連立協定書（政策約束）」の締結が必要となり、未達成だと相手が離脱します。</p></div>
         <div id="other-parties-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="dark-politics-panel" class="glass-card rounded-[3px] p-4 sm:p-5 space-y-3 border border-[#c2564a]/40">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#c2564a] flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4"></i> 裏工作・闇のネットワーク（高リスク・汚職・組織動員）</h3>
+              <p class="text-[11px] text-[#9a8f80]">カルト団体・反社会的勢力との連携や汚職・工作は巨額資金や組織票を生みますが、発覚時に正統性と内閣支持が大暴落します。</p>
+            </div>
+            <span id="dark-risk-badge" class="text-[11px] px-2 py-0.5 rounded-[2px] bg-[#15120f] border border-[#3a322a] text-[#c2564a] num">露見リスク: 0%</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <button id="dark-cult-btn" class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] hover:border-[#b8954f] text-left space-y-1"><div class="font-bold text-[#b8954f]">カルト宗教団体と秘密協定</div><p class="text-[10px] text-[#9a8f80]">党資金+2,500万・岩盤+1.6%・接戦区5区+16pt（露見リスク+28%）</p></button>
+            <button id="dark-yakuza-btn" class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] hover:border-[#c2564a] text-left space-y-1"><div class="font-bold text-[#c2564a]">反社会的勢力と裏取引</div><p class="text-[10px] text-[#9a8f80]">闇資金+4,500万・対立党支持-4.0%（露見リスク+35%・正統性危機）</p></button>
+            <button id="dark-covert-btn" class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] hover:border-[#e5ded3] text-left space-y-1"><div class="font-bold text-[#e5ded3]">機密工作・スキャンダル偽造</div><p class="text-[10px] text-[#9a8f80]">2,000万消費・敵対陣営へ工作攻撃（失敗時 正統性-12）</p></button>
+            <button id="dark-graft-btn" class="p-3 rounded-[3px] bg-[#15120f] border border-[#3a322a] hover:border-[#c2564a] text-left space-y-1"><div class="font-bold text-[#c2564a]">大型汚職・利権還流（与党）</div><p class="text-[10px] text-[#9a8f80]">党資金+7,500万（特捜部捜査リスク急増・正統性-10）</p></button>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 7: STATS & MEDIA/ORG -->
@@ -623,11 +661,11 @@ function isFxReduced() {
 
 // ===================== 100 LAWS CATALOG =====================
 const LAW_SEEDS = {
-  economy: [['消費税軽減税率拡大法', -6, 0.3, 0.2, 1.4], ['法人税段階的減税法', -8, 0.5, 0.1, 1.2], ['金融所得課税強化法', 7, -0.2, -0.2, 0.8], ['AI・半導体戦略投資法', -6, 0.7, 0.2, 1.5], ['中小企業賃上げ税制法', -4, 0.3, 0.3, 1.6], ['GX・脱炭素国債発行法', -7, 0.4, 0.2, 1.1], ['スタートアップ減税法', -3, 0.4, 0.1, 1.2], ['インフラ老朽化対策法', -6, 0.3, 0.2, 1.3], ['観光立国・インバウンド法', 2, 0.4, 0.2, 1.1], ['外資誘致・特区拡大法', 3, 0.5, 0.0, 0.9], ['独占禁止・下請保護法', 0, 0.1, -0.2, 1.3], ['暗号資産・Web3振興法', 1, 0.3, 0.1, 1.0], ['物価高対策・ガソリン減税', -5, 0.2, -0.5, 1.9], ['国内サプライチェーン法', -4, 0.2, 0.1, 1.1], ['財政健全化・プライマリ法', 11, -0.3, -0.4, -1.0], ['防衛・宇宙産業育成法', -5, 0.3, 0.1, 0.9], ['農林水産輸出倍増法', -3, 0.2, 0.0, 1.1], ['キャッシュレス決済推進法', 2, 0.2, -0.1, 0.8], ['相続税・資産課税見直し', 5, -0.1, -0.1, 0.6], ['政府系ファンド創設法', -4, 0.4, 0.1, 0.9]],
+  economy: [['消費税軽減税率拡大法', -6, 0.3, 0.2, 1.4], ['法人税段階的減税法', -8, 0.5, 0.1, 1.2], ['金融所得課税強化法', 7, -0.2, -0.2, 0.8], ['AI・半導体戦略投資法', -6, 0.7, 0.2, 1.5], ['中小企業賃上げ税制法', -4, 0.3, 0.3, 1.6], ['GX・脱炭素国債発行法', -7, 0.4, 0.2, 1.1], ['スタートアップ減税法', -3, 0.4, 0.1, 1.2], ['インフラ老朽化対策法', -6, 0.3, 0.2, 1.3], ['観光立国・インバウンド法', 2, 0.4, 0.2, 1.1], ['外資誘致・特区拡大法', 3, 0.5, 0.0, 0.9], ['独占禁止・下請保護法', 0, 0.1, -0.2, 1.3], ['暗号資産・Web3振興法', 1, 0.3, 0.1, 1.0], ['物価高対策・ガソリン減税', -5, 0.2, -0.5, 1.9], ['国内サプライチェーン法', -4, 0.2, 0.1, 1.1], ['財政健全化・プライマリ法', 11, -0.3, -0.4, -1.0], ['防衛・宇宙産業育成法', -5, 0.3, 0.1, 0.9], ['農林水産輸出倍増法', -3, 0.2, 0.0, 1.1], ['キャッシュレス決済推進法', 2, 0.2, -0.1, 0.8], ['相続税・資産課税見直し', 5, -0.1, -0.1, 0.6], ['政府系ファンド創設法', -4, 0.4, 0.1, 0.9], ['消費税撤廃・一律給付法案', -14, 0.6, 0.4, 2.2], ['ベーシックインカム導入法案', -18, 0.3, 0.5, 2.0]],
   welfare: [['児童手当所得制限撤廃法', -6, 0.2, 0.2, 1.8], ['高校・大学授業料無償化', -8, 0.2, 0.1, 2.0], ['出産費用完全無償化法', -4, 0.1, 0.1, 1.6], ['保育士処遇抜本改善法', -3, 0.1, 0.1, 1.4], ['国民年金最低保障底上げ', -9, 0.1, 0.2, 1.7], ['高齢者医療費窓口見直し', 6, 0.0, -0.1, -0.8], ['介護職員給与倍増計画法', -5, 0.1, 0.1, 1.5], ['地域医療・救急網維持法', -4, 0.1, 0.0, 1.3], ['ジェネリック・薬価改革', 4, 0.0, -0.2, 0.7], ['孤独・孤立対策推進法', -2, 0.0, 0.0, 1.1], ['障がい者雇用支援拡充法', -2, 0.1, 0.0, 1.2], ['ヤングケアラー支援法', -2, 0.0, 0.0, 1.2], ['生活保護制度適正化法', 3, 0.0, -0.1, 0.4], ['少子化対策緊急財源法', 4, -0.1, 0.0, 0.5], ['認知症共生社会推進法', -2, 0.0, 0.0, 1.1], ['不妊治療保険適用拡大法', -2, 0.0, 0.0, 1.3], ['ひとり親世帯緊急給付法', -3, 0.1, 0.1, 1.4], ['国民健康保険統合改革法', 2, 0.0, -0.1, 0.6], ['難病治療研究支援強化法', -2, 0.0, 0.0, 1.0], ['予防医療・健診義務化法', 2, 0.1, 0.0, 0.8]],
   labor: [['最低賃金全国1500円法', -2, 0.2, 0.4, 1.5], ['週休3日制・労働時間短縮', -1, 0.0, 0.2, 1.6], ['リスキリング・転職支援法', -3, 0.3, 0.0, 1.2], ['解雇規制緩和・流動化法', 2, 0.4, -0.1, -0.7], ['フリーランス保護新法', 0, 0.1, 0.0, 1.3], ['同一労働同一賃金徹底法', -1, 0.1, 0.1, 1.2], ['教員働き方改革・増員法', -4, 0.1, 0.0, 1.5], ['デジタル教科書・GIGA法', -3, 0.2, 0.0, 1.1], ['理系人材・博士課程支援', -3, 0.3, 0.0, 1.0], ['マイナンバー行政統合法', 3, 0.2, -0.1, 0.7], ['AI規制・著作権保護法', 0, 0.1, 0.0, 1.0], ['自動運転・ドローン解禁法', 1, 0.3, 0.0, 1.1], ['テレワーク・地方移住促進', -2, 0.2, -0.1, 1.2], ['育休取得義務化・男性支援', -2, 0.1, 0.0, 1.4], ['外国人高度人材受入拡大', 2, 0.4, -0.2, 0.5], ['特定技能・労働市場開放法', 1, 0.3, -0.2, 0.3], ['春闘・価格転嫁推進法', 0, 0.1, 0.2, 1.1], ['カスハラ防止・労働安全法', 0, 0.1, 0.0, 1.3], ['高校無償・職業訓練刷新', -3, 0.2, 0.0, 1.2], ['オンライン診療完全解禁', 2, 0.1, -0.1, 1.1]],
-  security: [['防衛費対GDP比2%確保法', -8, 0.2, 0.2, 1.1], ['反撃能力・長射程装備法', -4, 0.1, 0.1, 0.8], ['経済安保・重要技術保護法', -2, 0.1, 0.0, 1.0], ['能動的サイバー防御法', -3, 0.1, 0.0, 0.9], ['セキュリティクリアランス法', -1, 0.1, 0.0, 0.8], ['海上保安庁能力倍増法', -3, 0.1, 0.0, 1.0], ['自衛官処遇改善・定年延長', -2, 0.0, 0.0, 1.1], ['同盟国共同訓練拡大法', -1, 0.0, 0.0, 0.8], ['スパイ防止・情報保全法', 0, 0.0, 0.0, 0.7], ['重要土地利用規制強化法', -1, 0.0, 0.0, 0.9], ['特殊詐欺・闇バイト厳罰法', -1, 0.0, 0.0, 1.4], ['銃器・テロ対策特別措置法', -1, 0.0, 0.0, 1.1], ['難民審査厳格化・入管法', 1, 0.0, 0.0, 0.6], ['フェイクニュース対策法', 0, 0.0, 0.0, 0.8], ['食料安全保障・備蓄法', -3, 0.1, 0.0, 1.2], ['海洋資源・EEZ開発法', -4, 0.3, -0.1, 1.1], ['災害派遣・防災庁設置法', -3, 0.1, 0.0, 1.5], ['緊急事態条項・憲法改正案', 0, 0.0, 0.0, 1.2], ['憲法9条・自衛隊明記発議', 0, 0.0, 0.0, 1.1], ['統治機構・道州制憲法発議', 0, 0.1, 0.0, 0.9]],
-  env: [['議員定数3割削減法案', 6, 0.1, -0.1, 2.2], ['企業団体献金全面禁止法', 0, 0.0, 0.0, 1.8], ['文書交通費公開義務化法', 1, 0.0, 0.0, 1.7], ['中央省庁再編・デジタル庁', 5, 0.2, -0.2, 1.3], ['規制緩和・岩盤規制打破法', 4, 0.4, -0.2, 1.4], ['地方交付税・ふるさと納税', -4, 0.2, 0.0, 1.2], ['過疎地交通・ライドシェア', 2, 0.2, -0.1, 1.1], ['空き家対策・都市再開発法', 1, 0.2, 0.0, 1.0], ['次世代原発リプレース法', 3, 0.4, -0.4, 0.9], ['洋上風力・再エネ主力化法', -4, 0.2, -0.1, 1.2], ['カーボンプライシング導入', 4, -0.1, 0.2, 0.7], ['プラスチック・循環経済法', -1, 0.0, 0.1, 1.0], ['水道民営化・インフラ刷新', 3, 0.1, -0.1, 0.4], ['農地集約・スマート農業法', -2, 0.2, -0.1, 1.1], ['林業再生・花粉症対策法', -2, 0.1, 0.0, 1.4], ['公共事業入札透明化法', 3, 0.0, -0.1, 1.2], ['天下り禁止・公務員改革法', 3, 0.1, -0.1, 1.6], ['行政手続き完全オンライン', 4, 0.2, -0.1, 1.3], ['皇室・伝統文化継承支援法', -1, 0.0, 0.0, 0.9], ['選択的夫婦別姓・多様性法', 0, 0.0, 0.0, 1.0]]
+  security: [['防衛費対GDP比2%確保法', -8, 0.2, 0.2, 1.1], ['反撃能力・長射程装備法', -4, 0.1, 0.1, 0.8], ['経済安保・重要技術保護法', -2, 0.1, 0.0, 1.0], ['能動的サイバー防御法', -3, 0.1, 0.0, 0.9], ['セキュリティクリアランス法', -1, 0.1, 0.0, 0.8], ['海上保安庁能力倍増法', -3, 0.1, 0.0, 1.0], ['自衛官処遇改善・定年延長', -2, 0.0, 0.0, 1.1], ['同盟国共同訓練拡大法', -1, 0.0, 0.0, 0.8], ['スパイ防止・情報保全法', 0, 0.0, 0.0, 0.7], ['重要土地利用規制強化法', -1, 0.0, 0.0, 0.9], ['特殊詐欺・闇バイト厳罰法', -1, 0.0, 0.0, 1.4], ['銃器・テロ対策特別措置法', -1, 0.0, 0.0, 1.1], ['難民審査厳格化・入管法', 1, 0.0, 0.0, 0.6], ['フェイクニュース対策法', 0, 0.0, 0.0, 0.8], ['食料安全保障・備蓄法', -3, 0.1, 0.0, 1.2], ['海洋資源・EEZ開発法', -4, 0.3, -0.1, 1.1], ['災害派遣・防災庁設置法', -3, 0.1, 0.0, 1.5], ['緊急事態条項・憲法改正案', 0, 0.0, 0.0, 1.2], ['憲法9条・自衛隊明記発議', 0, 0.0, 0.0, 1.1], ['統治機構・道州制憲法発議', 0, 0.1, 0.0, 0.9], ['象徴天皇制廃止・共和制移行憲法改正案', 0, 0.0, 0.0, -0.5], ['日本国憲法全面刷新・新憲法制定発議', 0, 0.1, 0.0, 0.8], ['大統領制導入・直接公選憲法改正案', 0, 0.0, 0.0, 0.6], ['首相権限強化・議院内閣制刷新憲法改正案', 0, 0.0, 0.0, 0.5], ['参議院廃止・一院制移行憲法改正案', 4, 0.1, 0.0, 1.1], ['参議院復活・二院制復帰憲法改正案', -3, 0.0, 0.0, 0.5], ['大統領制廃止・議院内閣制復帰憲法改正案', 0, 0.0, 0.0, 0.4], ['象徴天皇制復活・立憲君主制復帰憲法改正案', 0, 0.0, 0.0, 0.4]],
+  env: [['議員定数3割削減法案', 6, 0.1, -0.1, 2.2], ['企業団体献金全面禁止法', 0, 0.0, 0.0, 1.8], ['文書交通費公開義務化法', 1, 0.0, 0.0, 1.7], ['中央省庁再編・デジタル庁', 5, 0.2, -0.2, 1.3], ['規制緩和・岩盤規制打破法', 4, 0.4, -0.2, 1.4], ['地方交付税・ふるさと納税', -4, 0.2, 0.0, 1.2], ['過疎地交通・ライドシェア', 2, 0.2, -0.1, 1.1], ['空き家対策・都市再開発法', 1, 0.2, 0.0, 1.0], ['次世代原発リプレース法', 3, 0.4, -0.4, 0.9], ['洋上風力・再エネ主力化法', -4, 0.2, -0.1, 1.2], ['カーボンプライシング導入', 4, -0.1, 0.2, 0.7], ['プラスチック・循環経済法', -1, 0.0, 0.1, 1.0], ['水道民営化・インフラ刷新', 3, 0.1, -0.1, 0.4], ['農地集約・スマート農業法', -2, 0.2, -0.1, 1.1], ['林業再生・花粉症対策法', -2, 0.1, 0.0, 1.4], ['公共事業入札透明化法', 3, 0.0, -0.1, 1.2], ['天下り禁止・公務員改革法', 3, 0.1, -0.1, 1.6], ['行政手続き完全オンライン', 4, 0.2, -0.1, 1.3], ['皇室・伝統文化継承支援法', -1, 0.0, 0.0, 0.9], ['選択的夫婦別姓・多様性法', 0, 0.0, 0.0, 1.0], ['選挙制度改革・比例重視移行法案', 0, 0.0, 0.0, 1.0], ['議員定数拡大・選挙区増設法案', -2, 0.0, 0.0, -0.4], ['選挙権16歳引下げ法案', 0, 0.0, 0.0, 0.9]]
 };
 
 const POLICY_CATALOG = [];
@@ -642,7 +680,7 @@ Object.entries(LAW_SEEDS).forEach(([cat, list]) => {
   });
 });
 
-const ROYAL_PARTY_POOL = ['国民新党','中道連合','改革新党','未来連合','新進同盟','民主革新','希望の党','共和新党','日本維新','自由新党','立憲新党','保守本流','共生新党','青空の会','新風連合','政権交代','市民の党','創生新党','革新同盟','飛躍の会','正義の党','黎明新党','大樹の会','大和新党','令和革新','新世紀党','日本未来','光と風党','拓くの会','連帯新党','経世新党','清和同盟','維新の風','社会連帯','国民会議','新政クラブ','憲政会','立憲自由','明日の会','国益連合','令和の風','進歩連合','共創の党','地域主権','太陽の党','新生日本','革新会議','秩序の党'];
+const ROYAL_PARTY_POOL = ['国民新党','中道連合','改革新党','未来連合','新進同盟','民主革新','希望の党','共和新党','日本維新','自由新党','立憲新党','保守本流','共生新党','青空の会','新風連合','政権交代','市民の党','創生新党','革新同盟','飛躍の会','正義の党','黎明新党','大樹の会','大和新党','令和革新','新世紀党','日本未来','光と風党','拓くの会','連帯新党','経世新党','清和同盟','維新の風','社会連帯','国民会議','新政クラブ','憲政会','立憲自由','明日の会','国益連合','令和の風','進歩連合','共創の党','地域主権','太陽の党','新生日本','革新会議','秩序の党','日本創生党','国民民主党','自由連合','社会民主党','新党大地','減税日本','新党改革','未来日本','保守連合','市民連合','立憲同志会','民政新党','政友クラブ','進歩党','平成の会','令和新党','日本刷新党','緑の未来','平和連合','自由民権党','国民主権党','新時代連合','社会革新党','希望連合','中道新党','維新の会','改革連合','新党日本','国民の会','協同組合党','産業立国党','生活者会議','デジタル党','地方分権党','安保刷新党','財政再建党','教育立国党','医療福祉党','青年革新党','令和保守党','新日本会議','草の根連合'];
 const MEME_PARTIES = [
   { name: 'ねこ愛護党', color: '#f472b6', ideology: '猫福祉', slogan: '全世帯に保護猫手当と猫カフェ減税を' },
   { name: '毎日祝日党', color: '#fbbf24', ideology: '週休4日', slogan: '国民の祝祭日を倍増し労働を最小化' },
@@ -784,7 +822,8 @@ const FOREIGN_CATALOG = [
   { id: 'summit_ally', name: '同盟国との首脳会談・安保条約強化', cost: 0, desc: '同盟国+10・安保抑止↑。ただし隣国との関係-6。', ally: 10, neighbor: -6, resource: 2, leg: 3 },
   { id: 'neighbor_thaw', name: '隣国との経済・緊張緩和サミット', cost: 0, desc: '隣国+12・貿易GDP+0.3%・物価-0.3%。保守派やや反発。', ally: -3, neighbor: 12, resource: 4, gdp: 0.3, inf: -0.3 },
   { id: 'resource_pact', name: '資源国との長期エネルギー供給協定', cost: 0, desc: '資源国+14・物価-0.4%・PB-1兆。', ally: 2, neighbor: 0, resource: 14, inf: -0.4, pbDelta: -1 },
-  { id: 'un_resolution', name: '国際機関での平和・通商決議主導', cost: 0, desc: '正統性+5・全外交関係+4。', ally: 4, neighbor: 4, resource: 4, leg: 5 }
+  { id: 'un_resolution', name: '国際機関での平和・通商決議主導', cost: 0, desc: '正統性+5・全外交関係+4。', ally: 4, neighbor: 4, resource: 4, leg: 5 },
+  { id: 'abrogate_alliance', name: '日米安全保障条約の破棄・非同盟化', cost: 0, desc: '同盟国-45・隣国+10・分極化+15・正統性-6。戦後安保体制を根本転換。', ally: -45, neighbor: 10, resource: 0, leg: -6 }
 ];
 
 const OPP_CATALOG = [
@@ -801,10 +840,10 @@ const MEDIA_CATALOG = [
 ];
 
 const ORG_CATALOG = [
-  { id: 'fund_party', name: '政治資金パーティーの開催', cost: 0, desc: '党資金 +1,200万（経団連友好で増額）。正統性-3。', gain: 1200, support: -0.6, leg: -3 },
-  { id: 'crowd_fund', name: '個人献金・草の根ネット募金', cost: 150, desc: '党資金 +600万、無党派↑、正統性+2。', gain: 600, support: 0.6, indie: 2, leg: 2 },
-  { id: 'member_drive', name: '全国支部・青年局 党員獲得運動', cost: 350, desc: '党員数+1.8万人、毎月の党費収入増。', members: 1.8, unity: 3 },
-  { id: 'recruit', name: '次期衆院選 公認候補者の発掘・擁立', cost: 600, desc: '公認準備候補 +20名（289小選挙区の上限拡大）。', addCand: 20 }
+  { id: 'fund_party', name: '政治資金パーティーの開催', cost: 0, desc: '党資金 +3,500万（経団連友好で増額）。正統性-3。', gain: 3500, support: -0.6, leg: -3 },
+  { id: 'crowd_fund', name: '個人献金・草の根ネット募金', cost: 300, desc: '党資金 +1,800万、無党派↑、正統性+2。', gain: 1800, support: 0.6, indie: 2, leg: 2 },
+  { id: 'member_drive', name: '全国支部・青年局 党員獲得運動', cost: 800, desc: '党員数+1.8万人、毎月の党費収入増。', members: 1.8, unity: 3 },
+  { id: 'recruit', name: '次期衆院選 公認候補者の発掘・擁立', cost: 2400, desc: '公認準備候補 +20名（供託金・発掘費）。', addCand: 20 }
 ];
 
 const NEW_FACTION_NAMES = [
@@ -920,7 +959,12 @@ function getBillClassification(p) {
 }
 
 function calculatePureVoteTally(state, p, opts = {}) {
-  const cls = getBillClassification(p);
+  const baseCls = getBillClassification(p);
+  const lhTotal = state.lowerHouseTotal || 465;
+  const lhMaj = state.lowerMaj || (Math.floor(lhTotal / 2) + 1);
+  const lhSup = state.lowerSuper || Math.ceil((lhTotal * 2) / 3);
+  const dynThresh = baseCls.kind === '憲法改正案' ? lhSup : lhMaj;
+  const cls = { ...baseCls, threshold: dynThresh };
   const isAmended = !!opts.isAmended;
   const preScreened = !!opts.preScreened;
   const bonusVotes = opts.bonusVotes || 0;
@@ -939,7 +983,8 @@ function calculatePureVoteTally(state, p, opts = {}) {
   });
   const rebelThreshold = state.whipStrict ? 40 : 60;
   const rawRebels = (state.politicians || []).filter(pol => !pol.isLeader && pol.loyalty < rebelThreshold).length;
-  const rebelLoss = Math.round(rawRebels * (preScreened ? 2 : 4));
+  const strongPmMult = (state.regime?.strongPM && state.isRuling && state.regime.pmParty === state.partyName) ? 0.5 : 1.0;
+  const rebelLoss = Math.round(rawRebels * (preScreened ? 2 : 4) * strongPmMult);
   playerYes = Math.max(1, playerYes - rebelLoss);
 
   let otherYes = 0;
@@ -978,6 +1023,28 @@ function calculatePureVoteTally(state, p, opts = {}) {
     rejectionReason += `他党の反対が主因。`;
   }
   return { cls, playerYes, otherYes, rkBonus, totalYes, threshold: cls.threshold, passed, partyBreakdown, factionBreakdown, rejectionReason };
+}
+
+
+function computePureNoConfidenceVote(state) {
+  const lhTot = state.lowerHouseTotal ?? 465;
+  const lhMaj = state.lowerMaj ?? (Math.floor(lhTot / 2) + 1);
+  const rulingSeats = (state.isRuling ? state.seats : 0) + (state.otherParties || []).filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
+  const oppSeats = Math.max(0, lhTot - rulingSeats);
+  const cab = state.cabinetApproval ?? 40;
+  let rulingDefectors = 0;
+  if (state.isRuling) {
+    if (cab < 28) {
+      const angrySeats = (state.factions || []).filter(f => f.discontent >= 68).reduce((a, f) => a + Math.round(f.seats * 0.35), 0);
+      const lowLoy = (state.politicians || []).filter(p => !p.isLeader && p.loyalty < 40).length * 2;
+      rulingDefectors = Math.min(Math.round(rulingSeats * 0.25), angrySeats + lowLoy);
+    }
+  } else if (cab < 25) {
+    rulingDefectors = Math.round(rulingSeats * 0.08);
+  }
+  const oppAbstain = cab >= 48 ? Math.round(oppSeats * 0.12) : 0;
+  const noConfYes = Math.max(0, oppSeats - oppAbstain + rulingDefectors);
+  return { lhTot, lhMaj, rulingSeats, oppSeats, rulingDefectors, oppAbstain, noConfYes, passed: noConfYes >= lhMaj };
 }
 
 function computePureUpperHouseTally(state, p, isAmended = false) {
@@ -1237,7 +1304,7 @@ function createInitialDistricts(playerPartyName, playerSeats, playerCandidates, 
 
 function autoPlacePlayerCandidates() {
   if (!G) return;
-  const cap = Math.min(289, G.candidates);
+  const cap = Math.min(G.smdSeatCap ?? 289, G.candidates);
   G.districts.forEach(d => { d.playerNominated = false; });
   const ranked = [...G.districts].sort((a, b) => {
     const aInc = a.incumbentParty === G.partyName ? 1000 : 0;
@@ -1273,7 +1340,7 @@ function initAchievements() {
 }
 
 // ===================== 289 INDEPENDENT SMD + 176 SAINTE-LAGUE PR =====================
-function simulate289AndPR(isRealElection = false) {
+function simulate289AndPR(isRealElection = false, overrideReform = null) {
   const allParties = [
     { name: G.partyName, support: G.support, coreBase: G.coreBase ?? G.support * 0.4, leaners: G.leaners ?? G.support * 0.2, ideoScore: G.ideoScore ?? 0, isPlayer: true, inAlliance: false, isIndiePool: false, smd: 0, pr: 0 },
     ...G.otherParties.map(o => ({ name: o.name, support: o.support, coreBase: o.coreBase ?? o.support * 0.4, leaners: o.leaners ?? o.support * 0.2, ideoScore: o.ideoScore ?? 0, isPlayer: false, inAlliance: o.inAlliance, isIndiePool: false, noPR: !!o.noPR, isSingleLegend: !!o.isSingleLegend, smd: 0, pr: 0 })),
@@ -1282,8 +1349,15 @@ function simulate289AndPR(isRealElection = false) {
   const playerAllies = allParties.filter(p => !p.isPlayer && p.inAlliance);
   const turnoutFactor = (G.turnout - 50) * 0.14;
   const pledgeFactor = (G.pledgeProgress - 50) * 0.08;
+  const ref = (!isRealElection && overrideReform) ? overrideReform : null;
+  const activeLimit = ref ? ref.smd : (G.smdSeatCap ?? 289);
+  const prCap = ref ? ref.pr : (G.prSeatCap ?? 176);
 
-  G.districts.forEach(d => {
+  G.districts.forEach((d, dIdx) => {
+    if ((ref ? false : d.disabled) || dIdx >= activeLimit) {
+      if (isRealElection) { d.lastWinner = null; d.lastMargin = -99; }
+      return;
+    }
     let demoFit = 0;
     Object.entries(d.mix).forEach(([k, w]) => { demoFit += (G.demographics[k] || 30) * w; });
     const lobbyFactor = ((G.lobbies.keidanren - 50) * (d.orgSensitivity?.keidanren || 0.6) + (G.lobbies.union - 50) * (d.orgSensitivity?.union || 0.6) + (G.lobbies.ja - 50) * (d.orgSensitivity?.ja || 0.5)) * 0.035;
@@ -1326,33 +1400,32 @@ function simulate289AndPR(isRealElection = false) {
       // Fallback if somehow no party nominated in district
       const fallback = allParties[0];
       fallback.smd += 1;
-      d.lastWinner = fallback.name;
-      d.lastMargin = 0;
+      if (isRealElection) { d.lastWinner = fallback.name; d.lastMargin = 0; }
       return;
     }
 
     scores.sort((a, b) => b.score - a.score);
     const winner = scores[0];
     winner.party.smd += 1;
-    d.lastWinner = winner.party.name;
-
-    const pEntry = scores.find(s => s.party.isPlayer);
-    const topOther = scores.find(s => !s.party.isPlayer);
-    if (pEntry && topOther) d.lastMargin = Number((pEntry.score - topOther.score).toFixed(1));
-    else if (!pEntry) d.lastMargin = -99;
-    else d.lastMargin = 20;
 
     if (isRealElection) {
+      d.lastWinner = winner.party.name;
+      const pEntry = scores.find(s => s.party.isPlayer);
+      const topOther = scores.find(s => !s.party.isPlayer);
+      if (pEntry && topOther) d.lastMargin = Number((pEntry.score - topOther.score).toFixed(1));
+      else if (!pEntry) d.lastMargin = -99;
+      else d.lastMargin = 20;
       d.incumbentParty = winner.party.name;
       d.playerBoost = Math.round(d.playerBoost * 0.35);
     }
   });
 
-  const prVotes = allParties.filter(p => !p.isIndiePool && !p.noPR).map(p => ({
+  const prThresh = ref ? (ref.thr ?? 0) : (G.prThresholdPct || 0);
+  const prVotes = allParties.filter(p => !p.isIndiePool && !p.noPR && p.support >= prThresh).map(p => ({
     key: p.name, party: p,
     votes: Math.max(0.5, p.support + (p.isPlayer ? G.wind * 0.5 + (G.turnout - 55) * 0.12 : 0) + (isRealElection ? (rng() * 1.6 - 0.8) : 0))
   }));
-  const prAlloc = allocatePRSeats(176, prVotes, G.prMethod || 'dhondt');
+  const prAlloc = allocatePRSeats(prCap, prVotes, G.prMethod || 'dhondt');
   prVotes.forEach(item => { item.party.pr = prAlloc.get(item.key) || 0; });
   return allParties;
 }
@@ -1468,7 +1541,7 @@ function getPol(id) { return G.politicians.find(p => p.id === id) || G.politicia
 
 function checkAchievements() {
   const unlock = (id) => { const a = G.achievements.find(x => x.id === id); if (a && !a.done) { a.done = true; toast(`実績解除：${a.name}！`, 'success'); } };
-  if (G.seats >= 233) unlock('ach_maj');
+  if (G.seats >= (G.lowerMaj ?? 233)) unlock('ach_maj');
   if (G.regime.presidentParty === G.partyName && G.regime.pmParty === G.partyName) unlock('ach_dual');
   if (G.turn >= 36 && G.isRuling) unlock('ach_long');
   if (G.legitimacy >= 90) unlock('ach_leg');
@@ -1516,6 +1589,12 @@ function ensureExtendedSystems() {
   if (typeof G.crisisClock !== 'number') G.crisisClock = 0;
   if (!G.activeBillProcess) G.activeBillProcess = null;
   if (!G.prMethod) G.prMethod = 'dhondt';
+  if (typeof G.lowerHouseTotal !== 'number') G.lowerHouseTotal = 465;
+  if (typeof G.smdSeatCap !== 'number') G.smdSeatCap = 289;
+  if (typeof G.prSeatCap !== 'number') G.prSeatCap = 176;
+  if (typeof G.lowerMaj !== 'number') G.lowerMaj = Math.floor(G.lowerHouseTotal / 2) + 1;
+  if (typeof G.lowerSuper !== 'number') G.lowerSuper = Math.ceil((G.lowerHouseTotal * 2) / 3);
+  if (typeof G.prThresholdPct !== 'number') G.prThresholdPct = 0;
   if (typeof G.dietSessionMonths !== 'number') G.dietSessionMonths = 5;
   if (!G.upperTurnClass) G.upperTurnClass = 'A';
   if (typeof G.upperClassA !== 'number' || typeof G.upperClassB !== 'number') {
@@ -1590,18 +1669,14 @@ function setGovernment(pmPartyName, coalitionPartyNames = []) {
 }
 
 function getSeatForecast75CI() {
-  const forecast = simulate289AndPR(false), pf = forecast[0];
-  const mid = pf.smd + pf.pr;
-  // 75% Confidence Interval width grows with undecided voters & polarization
-  const halfWidth = Math.max(8, Math.round(9 + (G.undecided || 20) * 0.42 + (G.polarization || 40) * 0.11));
-  return {
-    mid,
-    smd: pf.smd,
-    pr: pf.pr,
-    low: Math.max(0, mid - halfWidth),
-    high: Math.min(465, mid + halfWidth),
-    halfWidth
-  };
+  const ref = G.pendingElectoralReform || null;
+  const lhTot = ref ? ref.tot : (G.lowerHouseTotal ?? 465);
+  const forecast = simulate289AndPR(false, ref), pf = forecast[0];
+  const mid = Math.min(lhTot, pf.smd + pf.pr);
+  const halfWidth = Math.max(6, Math.round((lhTot / 465) * (9 + (G.undecided || 20) * 0.42 + (G.polarization || 40) * 0.11)));
+  const high = Math.min(lhTot, mid + halfWidth);
+  const low = Math.min(high, Math.max(0, mid - halfWidth));
+  return { mid, smd: pf.smd, pr: pf.pr, low, high, halfWidth, tot: lhTot };
 }
 
 
@@ -1671,7 +1746,7 @@ function openGiirenModal() {
       const alignedOther = G.otherParties.filter(o => Math.abs((o.ideoScore ?? 0) - c.ideo) <= 55);
       const totalCrossVotes = G.seats + alignedOther.reduce((a, b) => a + Math.round(b.seats * 0.75), 0);
       closeModal();
-      if (totalCrossVotes >= 233) {
+      if (totalCrossVotes >= (G.lowerMaj ?? 233)) {
         G.legitimacy = Math.min(100, G.legitimacy + 4);
         G.support += 1.4;
         alignedOther.forEach(o => { o.relation = Math.min(100, o.relation + 5); });
@@ -1754,8 +1829,8 @@ function openStatHelpModal(key) {
   const maxDis = Math.round(Math.max(...G.factions.map(f => f.discontent), 0));
   const specs = {
     seats: {
-      title: `衆議院議席：${G.seats} / 465 議席`,
-      what: '自党が現在保有する衆議院の議席数（小選挙区289＋比例代表176、過半数233・2/3再可決310）。',
+      title: `衆議院議席：${G.seats} / ${G.lowerHouseTotal ?? 465} 議席`,
+      what: `自党が現在保有する衆議院の議席数（小選挙区${G.smdSeatCap ?? 289}＋比例代表${G.prSeatCap ?? 176}、過半数${G.lowerMaj ?? 233}・2/3再可決${G.lowerSuper ?? 310}）。`,
       detail: `参議院：${G.upperSeats || 0} / 248議席（過半数125）`,
       effect: '総選挙や他党との合流・分裂で増減する。0議席になると政党消滅となる。'
     },
@@ -1893,10 +1968,12 @@ function renderAll() {
 
   const upperRulingSeats = (G.isRuling ? (G.upperSeats || 0) : 0) + G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + (b.upperSeats || 0), 0);
   const lowerRulingSeats = (G.isRuling ? G.seats : 0) + G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
-  const isTwisted = (lowerRulingSeats >= 233 && upperRulingSeats < 125) || (lowerRulingSeats < 233 && upperRulingSeats >= 125);
-  document.getElementById('regime-type-badge').textContent = '衆参二院制';
-  document.getElementById('regime-pm').textContent = `${G.regime.pmName} (${G.regime.pmParty})`;
-  document.getElementById('regime-upper').textContent = `${upperRulingSeats} / 248`;
+  const lhTot = G.lowerHouseTotal || 465, lhMaj = G.lowerMaj || 233;
+  const isTwisted = !G.regime?.unicameral && ((lowerRulingSeats >= lhMaj && upperRulingSeats < 125) || (lowerRulingSeats < lhMaj && upperRulingSeats >= 125));
+  document.getElementById('regime-type-badge').textContent = `${G.regime?.unicameral ? '一院制(参院廃止)' : '衆参二院制'}${G.regime?.presidentialSystem ? '・大統領制' : ''}${G.regime?.strongPM ? '・首相強化' : ''}${G.regime?.republicMode ? '・共和制' : ''}`;
+  document.getElementById('upper-house-panel')?.classList.toggle('hidden', !!G.regime?.unicameral);
+  document.getElementById('regime-pm').textContent = G.regime?.presidentialSystem ? `大統領:${G.regime.presidentName} / 首相:${G.regime.pmName}` : `${G.regime.pmName} (${G.regime.pmParty})`;
+  document.getElementById('regime-upper').textContent = G.regime?.unicameral ? '廃止（一院制）' : `${upperRulingSeats} / 248`;
   document.getElementById('cohabitation-badge').classList.toggle('hidden', !isTwisted);
   document.getElementById('hdr-pres-badge').classList.toggle('hidden', !(G.isRuling && upperRulingSeats >= 125));
   document.getElementById('hdr-diff-badge').textContent = (G.difficulty || 'normal').toUpperCase();
@@ -1931,7 +2008,7 @@ function renderAll() {
   document.getElementById('hdr-date').textContent = `${G.year}年${G.month}月`;
   document.getElementById('hdr-leader').textContent = `党首: ${G.leader}`;
   document.getElementById('hdr-election-cd').textContent = `総選挙まで ${G.electionCountdown}ヶ月`;
-  document.getElementById('hdr-pres-cd').textContent = `参院選まで ${G.presCountdown}ヶ月`;
+  document.getElementById('hdr-pres-cd').textContent = G.regime?.unicameral ? '一院制（参院選なし）' : `参院選まで ${G.presCountdown}ヶ月`;
 
   document.getElementById('stat-seats').textContent = G.seats;
   document.getElementById('stat-support').textContent = `${G.support.toFixed(1)}%`;
@@ -1943,7 +2020,7 @@ function renderAll() {
   }
   const uEl = document.getElementById('stat-unity'); uEl.textContent = `${G.unity}%`; uEl.className = `text-xs sm:text-sm font-extrabold ${G.unity < 40 ? 'text-rose-400' : G.unity < 65 ? 'text-amber-400' : 'text-emerald-400'}`;
   const lEl = document.getElementById('stat-legitimacy'); lEl.textContent = `${Math.round(G.legitimacy)}%`; lEl.className = `num ${G.legitimacy < 45 ? 'text-[#c2564a]' : 'text-[#e5ded3]'}`;
-  document.getElementById('tip-seats').title = `衆議院議席 ${G.seats} / 465（参議院 ${G.upperSeats || 0} / 248）`;
+  document.getElementById('tip-seats').title = `衆議院議席 ${G.seats} / ${lhTot}（${G.regime?.unicameral ? '一院制' : `参議院 ${G.upperSeats || 0} / 248`}）`;
   document.getElementById('tip-support').title = `政党支持率 ${G.support.toFixed(1)}%（岩盤 ${(G.coreBase || 0).toFixed(1)}%／無党派寄り ${(G.leaners || 0).toFixed(1)}%）`;
   document.getElementById('tip-cabinet').title = `内閣支持率 ${cabApp.toFixed(1)}%（首相: ${G.regime.pmName} / 在任 ${G.pmTenureMonths || 1}ヶ月）`;
   document.getElementById('tip-unity').title = `党内求心力 ${G.unity}%（最大派閥不満 ${Math.round(Math.max(...G.factions.map(f => f.discontent), 0))}%）`;
@@ -1957,7 +2034,7 @@ function renderAll() {
   if (mobAp) mobAp.textContent = G.ap;
   const majEl = document.getElementById('stat-maj-diff');
   if (majEl) {
-    const diffMaj = G.seats - 233;
+    const diffMaj = G.seats - lhMaj;
     majEl.textContent = `(${diffMaj >= 0 ? '+' : ''}${diffMaj})`;
     majEl.className = `text-[10px] num ${diffMaj >= 0 ? 'text-[#7fae6a]' : 'text-[#c2564a]'}`;
   }
@@ -1995,7 +2072,7 @@ function renderAll() {
   
 
   const ci = getSeatForecast75CI();
-  document.getElementById('seat-forecast-badge').textContent = `次期予測(75%信頼区間): ${ci.low}〜${ci.high}議席 (中央${ci.mid} / 区${ci.smd}+比${ci.pr})`;
+  document.getElementById('seat-forecast-badge').textContent = `次期予測(75%信頼区間): ${ci.low}〜${ci.high}議席 (中央${ci.mid} / 区${ci.smd}+比${ci.pr})${G.pendingElectoralReform ? ` 【次回から${G.pendingElectoralReform.tot}議席】` : ''}`;
 
   renderSeatBar(); renderPoll100(); renderFiscalAndPending(); renderPactAndAchievements(); renderNews();
   renderIndividualsAndFactions(); renderActionTab(); renderDistrictsAndLobbiesTab();
@@ -2043,19 +2120,43 @@ function renderHemicycleSVG(parties, totalSeats, majorityLine, labelText) {
   </svg>`;
 }
 
+function normalizeAllPartySeatsToTotal() {
+  if (!G) return;
+  const lhTot = G.lowerHouseTotal || 465;
+  const indSeats = G.districts ? G.districts.filter((d, idx) => !d.disabled && idx < (G.smdSeatCap ?? 289) && d.incumbentParty === '無所属').length : 0;
+  const partySum = G.seats + G.otherParties.reduce((a, b) => a + (b.seats || 0), 0);
+  const targetPartySum = Math.max(1, lhTot - indSeats);
+  if (partySum !== targetPartySum && partySum > 0) {
+    const weights = [{ key: '__player__', w: G.seats }, ...G.otherParties.map(o => ({ key: o.name, w: Math.max(0, o.seats || 0) }))];
+    const scaled = allocateLargestRemainder(targetPartySum, weights);
+    G.seats = Math.max(1, scaled['__player__'] || 1);
+    G.otherParties.forEach(o => { o.seats = Math.max(0, scaled[o.name] || 0); });
+  }
+}
 function renderSeatBar() {
+  normalizeAllPartySeatsToTotal();
   const bar = document.getElementById('seat-bar'), legend = document.getElementById('seat-legend');
-  const indSeats = G.districts ? G.districts.filter(d => d.incumbentParty === '無所属').length : 0;
+  const indSeats = G.districts ? G.districts.filter((d, idx) => !d.disabled && idx < (G.smdSeatCap ?? 289) && d.incumbentParty === '無所属').length : 0;
   const all = [{ name: G.partyName + ' (自党)', seats: G.seats, color: G.color, isRuling: G.isRuling, ideoScore: G.ideoScore || 0 }, ...G.otherParties, ...(indSeats > 0 ? [{ name: '無所属', seats: indSeats, color: '#64748b', isRuling: false, inAlliance: false, ideoScore: 0 }] : [])];
   const ordered = [...all].sort((a, b) => (a.isRuling === b.isRuling ? (a.ideoScore || 0) - (b.ideoScore || 0) : (a.isRuling ? 1 : -1)));
-  bar.innerHTML = renderHemicycleSVG(ordered, 465, 233, '衆議院議席図');
+  const lhTot = G.lowerHouseTotal || 465, lhMaj = G.lowerMaj || 233;
+  bar.innerHTML = renderHemicycleSVG(ordered, lhTot, lhMaj, '衆議院議席図');
+  const lhTitle = document.getElementById('lh-seat-title');
+  if (lhTitle) lhTitle.innerHTML = `<i data-lucide="building-2" class="w-4 h-4 text-sky-400"></i> 衆議院 勢力図（${lhTot}議席 / 過半数${lhMaj}）`;
   legend.innerHTML = all.map(p => `<div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background-color:${p.color}"></span><span class="text-slate-300">${p.name}</span><span class="text-white font-bold num">${p.seats}</span>${p.isRuling ? '<span class="text-[10px] text-amber-400">(与)</span>' : ''}${p.inAlliance ? '<span class="text-[10px] text-emerald-400">(連)</span>' : ''}</div>`).join('');
   const rulingSeats = all.filter(p => p.isRuling).reduce((a, b) => a + b.seats, 0);
-  document.getElementById('coalition-summary').textContent = `与党系合計: ${rulingSeats}議席 ${rulingSeats >= 233 ? '（過半数維持）' : '（過半数割れ！）'}`;
+  document.getElementById('coalition-summary').textContent = `与党系合計: ${rulingSeats}議席 ${rulingSeats >= lhMaj ? '（過半数維持）' : '（過半数割れ！）'}`;
 }
 
 function renderPoll100() {
-  const rows = [{ name: G.partyName + ' (自党)', val: G.support, prev: G.prevSupport, color: G.color }, ...G.otherParties.map(op => ({ name: op.name, val: op.support, prev: op.prevSupport, color: op.color }))].sort((a, b) => b.val - a.val);
+  const outlet = document.getElementById('poll-outlet-select')?.value || 'avg';
+  const biasVal = (ideo, isRul) => {
+    if (outlet === 'nikkei') return (ideo >= 15 ? 1.4 : -0.6) + (isRul ? 0.8 : 0);
+    if (outlet === 'mainichi') return (ideo <= -15 ? 1.5 : -0.7) + (isRul ? -0.9 : 0.4);
+    if (outlet === 'net') return (Math.abs(ideo) <= 25 ? 1.2 : -0.5);
+    return 0;
+  };
+  const rows = [{ name: G.partyName + ' (自党)', val: Math.max(0.5, G.support + biasVal(G.ideoScore ?? 0, G.isRuling)), prev: G.prevSupport, color: G.color }, ...G.otherParties.map(op => ({ name: op.name, val: Math.max(0.5, op.support + biasVal(op.ideoScore ?? 0, op.isRuling)), prev: op.prevSupport, color: op.color }))].sort((a, b) => b.val - a.val);
   document.getElementById('poll-date-badge').textContent = `${G.year}年${G.month}月調査`;
   document.getElementById('poll-100-list').innerHTML = rows.map(r => {
     const diff = Number((r.val - (r.prev ?? r.val)).toFixed(1));
@@ -2257,8 +2358,9 @@ function computeVic3BillMetrics(proc) {
     return { name: op.name, seats: op.seats, estVotes, stance: st };
   });
   const rkBonus = (G.isRuling ? (G.rulingKokutaiBonus || 0) : 0) + (proc.bonusVotes || 0);
-  const totalParlVotes = Math.min(465, playerYes + otherYes + rkBonus);
-  const parlSupportPct = Math.round((totalParlVotes / 465) * 100);
+  const lhTotal = G.lowerHouseTotal || 465;
+  const totalParlVotes = Math.min(lhTotal, playerYes + otherYes + rkBonus);
+  const parlSupportPct = Math.round((totalParlVotes / lhTotal) * 100);
   const bureauMod = G.bureaucracy ? Math.round((G.bureaucracy.execution - 65) * 0.2) : 0;
   const legMod = Math.round((G.legitimacy - 50) * 0.35);
   const appMod = Math.round(((G.cabinetApproval ?? 40) - 40) * 0.2);
@@ -2429,13 +2531,15 @@ function renderActionTab() {
 
   const bill = ensureDietBill();
   const rulingSeatsNow = (G.isRuling ? G.seats : 0) + G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
-  const hasCastingVote = !G.isRuling && rulingSeatsNow < 233 && (rulingSeatsNow + G.seats >= 233);
+  const lhMajNow = G.lowerMaj ?? 233, lhTotNow = G.lowerHouseTotal ?? 465;
+  const hasCastingVote = !G.isRuling && rulingSeatsNow < lhMajNow && (rulingSeatsNow + G.seats >= lhMajNow);
   const oppRoad = document.getElementById('opp-roadmap-box');
   if (oppRoad && !G.isRuling) {
-    const oppTotal = 465 - rulingSeatsNow;
-    const canNoConf = rulingSeatsNow < 233 || (G.cabinetApproval ?? 40) < 30;
+    const lhTot = G.lowerHouseTotal || 465, lhMaj = G.lowerMaj || 233;
+    const oppTotal = lhTot - rulingSeatsNow;
+    const canNoConf = rulingSeatsNow < lhMaj || (G.cabinetApproval ?? 40) < 30;
     oppRoad.innerHTML = `
-      <div><span class="text-[#9a8f80] block text-[10px]">与党系合計</span><strong class="num text-[#e5ded3]">${rulingSeatsNow} / 465</strong></div>
+      <div><span class="text-[#9a8f80] block text-[10px]">与党系合計</span><strong class="num text-[#e5ded3]">${rulingSeatsNow} / ${lhTot}</strong></div>
       <div><span class="text-[#9a8f80] block text-[10px]">野党系合計</span><strong class="num text-[#7fae6a]">${oppTotal} 議席</strong></div>
       <div><span class="text-[#9a8f80] block text-[10px]">不信任決議条件</span><strong class="${canNoConf ? 'text-[#7fae6a]' : 'text-[#b8954f]'}">${canNoConf ? '可決圏内！' : '過半数割れ/支持30%未満'}</strong></div>
       <div><span class="text-[#9a8f80] block text-[10px]">政権交代好機</span><strong class="num text-[#e5ded3]">衆院選あと${G.electionCountdown}ヶ月</strong></div>
@@ -2453,7 +2557,7 @@ function renderActionTab() {
           <h3 class="text-sm font-extrabold text-white mt-1">${bill.name} ${bill.amendedByPlayer ? '<span class="text-emerald-400 text-xs">(自党修正合意済)</span>' : ''}</h3>
         </div>
         <div class="text-right text-xs">
-          <div class="text-slate-300">与党系議席: <strong class="${rulingSeatsNow >= 233 ? 'text-amber-300' : 'text-rose-400'}">${rulingSeatsNow} / 465</strong></div>
+          <div class="text-slate-300">与党系議席: <strong class="${rulingSeatsNow >= lhMajNow ? 'text-amber-300' : 'text-rose-400'}">${rulingSeatsNow} / ${lhTotNow}</strong></div>
           <div class="text-slate-400">国庫歳出: <strong>${bSpend >= 0 ? '+' : ''}${bSpend}兆円</strong> • 審議遅延: ${bill.stalledTurns}ヶ月</div>
         </div>
       </div>
@@ -2675,7 +2779,7 @@ function runRollCallShowModal({ houseName, tally, bill, onComplete }) {
       `,
       actions: [{ label: '演出スキップ', style: 'bg-[#241f1a] border border-[#3a322a] text-[#9a8f80]', onClick: () => { skipped = true; closeModal(); onComplete(); } }]
     });
-    const maxSeats = houseName === '参議院' ? 248 : 465;
+    const maxSeats = houseName === '参議院' ? 248 : (G.lowerHouseTotal ?? 465);
     const nextStep = () => {
       if (skipped) return;
       if (step < tally.partyBreakdown.length) {
@@ -2823,6 +2927,10 @@ function proceedAfterResistance(p, mult, isAmended, scSpending, yesVotes, wasFor
     toast('最高裁が違憲無効判決を下しました！', 'danger'); renderAll(); return;
   }
 
+  if (G.regime?.unicameral) {
+    finalizePassedBill(p, mult, isAmended, scSpending, yesVotes, false);
+    return;
+  }
   // Bicameral Upper House (参議院) 2nd-stage Roll-Call Show!
   const cls = getBillClassification(p);
   const uh = computePureUpperHouseTally(G, p, isAmended);
@@ -2847,6 +2955,32 @@ function proceedAfterResistance(p, mult, isAmended, scSpending, yesVotes, wasFor
 
 function finalizePassedBill(p, mult, isAmended, scSpending, yesVotes, wasOverride = false) {
   G.billStreak = (G.billStreak || 0) + 1;
+  // Queue Seat Reduction / Expansion / Electoral System Reforms for NEXT General Election!
+  if (p.customReform) {
+    ensureExtendedSystems();
+    const { tot, smd, pr, thr } = p.customReform;
+    G.pendingElectoralReform = { tot, smd, pr, thr, label: `衆院${tot}議席（区${smd}/比${pr}・閾値${thr}%）` };
+    addChronicle('選挙制度・定数改定可決', `次回総選挙より${G.pendingElectoralReform.label}を適用。`);
+    toast(`選挙制度改正が成立！次回総選挙より ${G.pendingElectoralReform.label} が適用されます`, 'success');
+  } else if (p.name.includes('定数3割削減')) {
+    ensureExtendedSystems();
+    G.pendingElectoralReform = { tot: 325, smd: 202, pr: 123, thr: G.prThresholdPct || 0, label: '衆院325議席（区202/比123）' };
+    addChronicle('衆議院定数3割削減可決', '次回総選挙より465議席から325議席（小選挙区202・比例123）へ削減される。');
+    toast('議員定数3割削減が可決！次回総選挙から全325議席（過半数163）になります', 'success');
+  } else if (p.name.includes('選挙制度改革・比例重視')) {
+    ensureExtendedSystems();
+    const curTot = G.lowerHouseTotal || 465;
+    const smd = Math.min(200, G.smdSeatCap ?? 289);
+    const pr = Math.max(50, curTot - smd);
+    G.pendingElectoralReform = { tot: curTot, smd, pr, thr: G.prThresholdPct || 0, label: `比例重視（区${smd}/比${pr}）` };
+    addChronicle('比例重視選挙制度改革可決', `次回総選挙より小選挙区${smd}・比例${pr}へ移行。`);
+    toast(`比例重視改革が可決！次回総選挙より 区${smd} / 比${pr} が適用されます`, 'success');
+  } else if (p.name.includes('定数拡大')) {
+    ensureExtendedSystems();
+    G.pendingElectoralReform = { tot: 500, smd: 289, pr: 211, thr: G.prThresholdPct || 0, label: '衆院500議席（区289/比211）' };
+    addChronicle('衆議院定数拡大可決', '次回総選挙より衆院定数が500議席（過半数251）へ拡大される。');
+    toast('議員定数拡大が可決！次回総選挙から全500議席（過半数251）になります', 'success');
+  }
   if (G.activePetition && G.activePetition.billId === p.id) {
     G.activePetition = null;
     G.legitimacy = Math.min(100, G.legitimacy + 5);
@@ -2904,16 +3038,17 @@ function finalizePassedBill(p, mult, isAmended, scSpending, yesVotes, wasOverrid
 
 function openUpperHouseOverrideModal(p, mult, isAmended, scSpending, yesVotes, upperYesVotes, cls) {
   SoundFX.play('crisis');
+  const lhSup = G.lowerSuper ?? 310;
   const canOverride = cls?.override310 !== false && !p.isConstitutional;
   openModal({
     tag: `二院制・参議院で否決｜${cls?.kind || '通常法律案'}`, tagColor: 'text-rose-400',
     title: `「${p.name}」が参議院で否決（賛成 ${upperYesVotes} / 必要 ${cls?.upperThreshold || 125}票）`,
-    body: `<p>衆議院は賛成${yesVotes}票で通過しましたが、参議院で否決されました。${canOverride ? '両院協議会の開催、修正協議、または衆院2/3(310票)再可決の道があります。' : '憲法改正案は参院2/3(166票)が必須のため再可決不可。修正協議または廃案となります。'}</p>`,
+    body: `<p>衆議院は賛成${yesVotes}票で通過しましたが、参議院で否決されました。${canOverride ? `両院協議会の開催、修正協議、または衆院2/3(${lhSup}票)再可決の道があります。` : '憲法改正案は参院2/3(166票)が必須のため再可決不可。修正協議または廃案となります。'}</p>`,
     actions: [
-      ...(canOverride ? [{ label: '衆議院で再可決採決へ挑む (310票必要)', style: 'bg-sky-600 text-white', onClick: () => {
+      ...(canOverride ? [{ label: `衆議院で再可決採決へ挑む (${lhSup}票必要)`, style: 'bg-sky-600 text-white', onClick: () => {
         closeModal();
-        if (yesVotes >= 310) finalizePassedBill(p, mult, isAmended, scSpending, yesVotes, true);
-        else { G.legitimacy = Math.max(10, G.legitimacy - 2); addRichNews(`【参院否決・廃案】「${p.name}」再可決の310票に届かず廃案`, `ねじれ国会の壁に阻まれた（衆院${yesVotes}票）。`, ['毎日朝刊「参院の壁」'], 'crisis'); toast('310票に届かず廃案になりました', 'danger'); renderAll(); }
+        if (yesVotes >= lhSup) finalizePassedBill(p, mult, isAmended, scSpending, yesVotes, true);
+        else { G.legitimacy = Math.max(10, G.legitimacy - 2); addRichNews(`【参院否決・廃案】「${p.name}」再可決の${lhSup}票に届かず廃案`, `ねじれ国会の壁に阻まれた（衆院${yesVotes}票）。`, ['毎日朝刊「参院の壁」'], 'crisis'); toast(`${lhSup}票に届かず廃案になりました`, 'danger'); renderAll(); }
       }}] : []),
       { label: '両院協議会を開き妥協案をまとめる (政治資本1 / 効果0.8倍)', style: 'bg-[#b8954f] text-[#15120f] font-bold', onClick: () => {
         if (G.ap <= 0) return toast('政治資本が不足しています', 'warn');
@@ -2936,7 +3071,36 @@ function triggerReferendum(billName) {
   const z = ((rng() + rng() + rng() + rng() + rng() + rng()) - 3) * Math.sqrt(2);
   const yesProb = Math.min(82, Math.max(18, Math.round(meanYes + z * GAME_CONSTANTS.CONST_REFERENDUM_SD)));
   const passed = yesProb >= 50;
-  if (passed) { G.achievements.find(a => a.id === 'ach_const').done = true; G.legitimacy = Math.min(100, G.legitimacy + 12); addRichNews(`【歴史的偉業】国民投票により「${billName}」が承認された。`, `賛成${yesProb}%で憲法改正が実現した！`, ['日経新報「戦後史の転換点」'], 'good'); }
+  if (passed) {
+    G.achievements.find(a => a.id === 'ach_const').done = true;
+    G.legitimacy = Math.min(100, G.legitimacy + 12);
+    if (billName.includes('天皇制廃止')) { G.regime.republicMode = true; addChronicle('共和制移行・憲法改正', '国民投票により象徴天皇制を廃止し共和制へ移行。'); }
+    else if (billName.includes('新憲法')) { G.regime.newConstitution = true; addChronicle('新憲法制定', '国民投票により新憲法を公布。'); }
+    else if (billName.includes('大統領制導入')) {
+      G.regime.presidentialSystem = true;
+      G.regime.presidentName = G.leader;
+      G.regime.presidentParty = G.partyName;
+      G.presDirectCountdown = 48;
+      addChronicle('大統領制移行', '直接公選の大統領制を導入。初回大統領に' + G.leader + '氏が就任。');
+    } else if (billName.includes('首相権限強化')) {
+      G.regime.strongPM = true;
+      addChronicle('首相権限強化憲法改正', '内閣総理大臣の統括権と解散権を大幅強化（首相与党時AP+1）。');
+    } else if (billName.includes('参議院廃止')) {
+      G.regime.unicameral = true;
+      addChronicle('一院制移行（参議院廃止）', '参議院を廃止し衆議院のみの一院制へ移行した。');
+    } else if (billName.includes('参議院復活')) {
+      G.regime.unicameral = false;
+      G.presCountdown = 36;
+      addChronicle('二院制復帰（参議院復活）', '参議院（248議席）を復活させ衆参二院制へ戻した。');
+    } else if (billName.includes('大統領制廃止')) {
+      G.regime.presidentialSystem = false;
+      addChronicle('議院内閣制復帰（大統領制廃止）', '直接公選の大統領制を廃止し議院内閣制へ復帰した。');
+    } else if (billName.includes('天皇制復活')) {
+      G.regime.republicMode = false;
+      addChronicle('立憲君主制復帰', '象徴天皇制を復活させた。');
+    }
+    addRichNews(`【歴史的偉業】国民投票により「${billName}」が承認された。`, `賛成${yesProb}%で憲法改正が実現した！`, ['日経新報「戦後史の転換点」'], 'special');
+  }
   else { G.legitimacy = Math.max(10, G.legitimacy - 15); G.support = Math.max(1.5, G.support - 5); }
   openModal({ tag: '憲法改正 国民投票結果', tagColor: passed ? 'text-amber-400' : 'text-rose-400', title: passed ? `国民投票により「${billName}」が承認された。` : `国民投票で「${billName}」が否決…`, body: `<p>賛成率: <strong class="text-white">${yesProb}%</strong></p>`, actions: [{ label: '確認', style: 'bg-sky-600 text-white', onClick: () => { closeModal(); renderAll(); } }] });
 }
@@ -3016,8 +3180,8 @@ function renderDistrictsAndLobbiesTab() {
           <span>遊説: <strong class="text-amber-300">+${d.playerBoost}pt</strong></span>
         </div>
         <div class="flex gap-1.5 pt-1 border-t border-slate-800/80">
-          <button data-did="${d.id}" class="dist-boost-btn flex-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold text-[10px]">個別遊説 +8pt (100万)</button>
-          <button data-did="${d.id}" class="dist-swap-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[10px]">候補強化 (150万)</button>
+          <button data-did="${d.id}" class="dist-boost-btn flex-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold text-[10px]">個別遊説 +8pt (500万)</button>
+          <button data-did="${d.id}" class="dist-swap-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[10px]">候補強化 (800万)</button>
         </div>
       </div>
     `;
@@ -3032,24 +3196,24 @@ function renderDistrictsAndLobbiesTab() {
     } else {
       const curNom = G.districts.filter(x => x.playerNominated).length;
       if (curNom >= G.candidates) return toast(`公認上限（${G.candidates}名）に達しています！組織拡大で枠を増やしてください`, 'warn');
-      if (G.funds < 20) return toast('擁立費用（20万）が不足しています', 'warn');
-      G.funds -= 20; d.playerNominated = true;
+      if (G.funds < 300) return toast('供託金・擁立費用（300万）が不足しています', 'warn');
+      G.funds -= 300; d.playerNominated = true;
       toast(`${d.name}に${d.playerCandidate.name}氏を公認擁立しました`, 'success');
     }
     renderAll();
   }));
 
   document.querySelectorAll('.dist-boost-btn').forEach(b => b.addEventListener('click', () => {
-    if (G.ap <= 0 || G.funds < 100) return toast('行動回数または資金（100万）不足です', 'warn');
+    if (G.ap <= 0 || G.funds < 500) return toast('行動回数または資金（500万）不足です', 'warn');
     const d = G.districts.find(x => x.id === b.dataset.did);
-    G.ap -= 1; G.funds -= 100; d.playerBoost += 8;
+    G.ap -= 1; G.funds -= 500; d.playerBoost += 8;
     SoundFX.play('click'); toast(`${d.name}のみで個別遊説を実施（+8pt）`, 'success'); renderAll();
   }));
 
   document.querySelectorAll('.dist-swap-btn').forEach(b => b.addEventListener('click', () => {
-    if (G.funds < 150) return toast('候補差し替え・テコ入れ費用（150万）が不足しています', 'warn');
+    if (G.funds < 800) return toast('候補差し替え・テコ入れ費用（800万）が不足しています', 'warn');
     const d = G.districts.find(x => x.id === b.dataset.did);
-    G.funds -= 150;
+    G.funds -= 800;
     d.playerCandidate = { name: `${LAST_NAMES[Math.floor(rng()*LAST_NAMES.length)]} ${FIRST_NAMES[Math.floor(rng()*FIRST_NAMES.length)]}`, pop: Math.floor(72 + rng() * 22), skill: Math.floor(70 + rng() * 24), localTie: Math.floor(72 + rng() * 24) };
     SoundFX.play('fanfare'); toast(`${d.name}の公認候補を強力候補「${d.playerCandidate.name}」へ刷新！`, 'success'); renderAll();
   }));
@@ -3297,6 +3461,8 @@ function renderStatsTab() {
   if (mRegBtn) mRegBtn.textContent = `報道規制: ${{ none: 'なし', guideline: 'ガイドライン', strict: '厳格規制' }[G.mediaRegLevel]}`;
   const fRegBtn = document.getElementById('funds-reg-btn');
   if (fRegBtn) fRegBtn.textContent = `資金規正: ${{ strict: '厳格(-30%資金/醜聞半減)', normal: '標準', deregulated: '緩和(+40%資金/醜聞2倍)' }[G.politicalFundsReg]}`;
+  const drBadge = document.getElementById('dark-risk-badge');
+  if (drBadge) drBadge.textContent = `露見リスク: ${Math.round(G.darkRisk || 0)}%`;
   const arcEl = document.getElementById('election-drama-archive-box');
   if (arcEl && G.electionDramaArchive) {
     const a = G.electionDramaArchive;
@@ -3468,8 +3634,9 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
   const hasLower = !!lowerData, hasUpper = !!upperData;
   const lowerTarget = lowerData?.playerTotal ?? 0;
   const upperTarget = upperData?.playerTotal ?? 0;
-  const isHistoric = (hasLower && lowerTarget >= 261) || (isDouble && lowerData?.rulingTotal >= 233 && upperData?.upperRuling >= 125);
-  const topTier = isHistoric ? 'プレミア' : ((hasLower && Math.abs(lowerTarget - 233) <= 15) || (hasUpper && Math.abs(upperTarget - 125) <= 8) || isDouble) ? '激熱' : ((hasLower && lowerTarget >= 200) ? '大チャンス' : 'チャンス');
+  const lhTot = G.lowerHouseTotal || 465, lhMaj = G.lowerMaj || 233, lhAbs = Math.round(lhTot * 0.56);
+  const isHistoric = (hasLower && lowerTarget >= lhAbs) || (isDouble && lowerData?.rulingTotal >= lhMaj && upperData?.upperRuling >= 125);
+  const topTier = isHistoric ? 'プレミア' : ((hasLower && Math.abs(lowerTarget - lhMaj) <= Math.max(8, Math.round(lhTot * 0.035))) || (hasUpper && Math.abs(upperTarget - 125) <= 8) || isDouble) ? '激熱' : ((hasLower && lowerTarget >= Math.round(lhTot * 0.43)) ? '大チャンス' : 'チャンス');
 
   BgmEngine.start(topTier === '激熱' || topTier === 'プレミア' ? 'chance' : 'normal');
 
@@ -3505,7 +3672,7 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
 
         <!-- 役物大型カウンター -->
         <div class="grid ${isDouble ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-2">
-          ${hasLower ? `<div class="p-2.5 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-1"><div class="flex justify-between items-baseline num"><span class="text-[#9a8f80]">衆議院 (${G.partyName})</span><div><strong id="en-lh-cnt" class="text-2xl text-[#e5ded3]">0</strong><span class="text-[#9a8f80]"> / 465</span> <span id="en-lh-diff" class="text-[10px] text-[#9a8f80]"></span></div></div><div id="en-lh-rem" class="text-[10px] text-[#b8954f] num">過半数(233)まであと 233 議席</div><div id="en-lh-hemi" class="flex justify-center"></div></div>` : ''}
+          ${hasLower ? `<div class="p-2.5 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-1"><div class="flex justify-between items-baseline num"><span class="text-[#9a8f80]">衆議院 (${G.partyName})</span><div><strong id="en-lh-cnt" class="text-2xl text-[#e5ded3]">0</strong><span class="text-[#9a8f80]"> / ${lhTot}</span> <span id="en-lh-diff" class="text-[10px] text-[#9a8f80]"></span></div></div><div id="en-lh-rem" class="text-[10px] text-[#b8954f] num">過半数(${lhMaj})まであと ${lhMaj} 議席</div><div id="en-lh-hemi" class="flex justify-center"></div></div>` : ''}
           ${hasUpper ? `<div class="p-2.5 rounded-[3px] bg-[#15120f] border border-[#3a322a] space-y-1"><div class="flex justify-between items-baseline num"><span class="text-[#9a8f80]">参議院 (${G.partyName})</span><div><strong id="en-uh-cnt" class="text-2xl text-[#e5ded3]">0</strong><span class="text-[#9a8f80]"> / 248</span></div></div><div id="en-uh-rem" class="text-[10px] text-[#b8954f] num">過半数(125)まであと 125 議席</div><div id="en-uh-hemi" class="flex justify-center"></div></div>` : ''}
         </div>
 
@@ -3542,9 +3709,9 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
       accLh += add;
       steps.push({ kind: 'lh_smd', idx, dist: d.name, won: d.won, curLh: accLh, pct: Math.round(((idx + 1) / (spotDistricts.length + 3)) * (isDouble ? 55 : 82)) });
     });
-    // Majority Reach Blackout Climax if close to 233!
-    if (Math.abs(lowerTarget - 233) <= 18) {
-      steps.push({ kind: 'reach_blackout', target: 233, curLh: Math.min(232, accLh), pct: isDouble ? 58 : 88 });
+    // Majority Reach Blackout Climax if close to lhMaj!
+    if (Math.abs(lowerTarget - lhMaj) <= Math.max(10, Math.round(lhTot * 0.04))) {
+      steps.push({ kind: 'reach_blackout', target: lhMaj, curLh: Math.min(lhMaj - 1, accLh), pct: isDouble ? 58 : 88 });
     }
     steps.push({ kind: 'lh_pr', curLh: lowerData.playerTotal, prAdd: lowerData.playerPr, pct: isDouble ? 64 : 100 });
   }
@@ -3606,7 +3773,7 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
       if (tierEl) tierEl.textContent = tier;
       const resBadge = document.getElementById(`en-res-${st.idx}`);
       if (resBadge) { resBadge.textContent = st.won ? `確:${st.dist}` : `惜:${st.dist}`; resBadge.className = `px-2 py-0.5 rounded-[2px] border text-[10px] font-bold ${st.won ? 'border-[#7fae6a] text-[#7fae6a]' : 'border-[#c2564a] text-[#c2564a]'}`; }
-      if (cutEl && streak === 2) { cutEl.classList.remove('hidden'); document.getElementById('en-cutin-txt').textContent = `「${secGenPol?.name || G.leader}：この流れを逃すな！接戦区を獲り切るぞ！」`; }
+      if (cutEl && streak === 2) { cutEl.classList.remove('hidden'); document.getElementById('en-cutin-txt').textContent = `「この流れを逃すな！接戦区を獲り切るぞ！」（選対・${secGenPol?.name || G.leader}も総力戦を指示）`; }
       if (streakEl) {
         if (streak >= 7) { streakEl.classList.remove('hidden'); streakEl.textContent = `⚡ 政界激震！${streak}連続当確！！`; }
         else if (streak >= 5) { streakEl.classList.remove('hidden'); streakEl.textContent = `🔥 怒涛の${streak}連続当確！！`; }
@@ -3622,9 +3789,9 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
       const lhRem = document.getElementById('en-lh-rem');
       if (lhCnt) lhCnt.textContent = curLhShown;
       if (lhDiff && prevSeats) lhDiff.textContent = `(前回比 ${curLhShown - prevSeats >= 0 ? '+' : ''}${curLhShown - prevSeats})`;
-      if (lhRem) { const rem = 233 - curLhShown; lhRem.textContent = rem > 0 ? `過半数(233)まであと ${rem} 議席` : `単独過半数(233)突破！`; }
+      if (lhRem) { const rem = lhMaj - curLhShown; lhRem.textContent = rem > 0 ? `過半数(${lhMaj})まであと ${rem} 議席` : `単独過半数(${lhMaj})突破！`; }
       const hemi = document.getElementById('en-lh-hemi');
-      if (hemi) hemi.innerHTML = renderHemicycleSVG([{ name: G.partyName, seats: curLhShown, color: G.color }, { name: '未確定/他党', seats: Math.max(0, 465 - curLhShown), color: '#241f1a' }], 465, 233, '衆院開票');
+      if (hemi) hemi.innerHTML = renderHemicycleSVG([{ name: G.partyName, seats: curLhShown, color: G.color }, { name: '未確定/他党', seats: Math.max(0, lhTot - curLhShown), color: '#241f1a' }], lhTot, lhMaj, '衆院開票');
     } else if (st.kind === 'reach_blackout' || st.kind === 'uh_reach') {
       // Majority Reach Blackout! BGM stops, screen darkens, brief freeze!
       BgmEngine.stop();
@@ -3635,7 +3802,7 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
     } else if (st.kind === 'lh_pr') {
       if (wrapEl) wrapEl.style.backgroundColor = '';
       curLhShown = st.curLh;
-      const winMaj = curLhShown >= 233;
+      const winMaj = curLhShown >= lhMaj;
       SoundFX.play(winMaj ? 'gavel' : 'crisis');
       if (fx.flash && gs && winMaj) { gs.style.filter = 'brightness(1.20)'; setTimeout(() => { gs.style.filter = ''; }, 180); }
       if (tierEl) tierEl.textContent = isHistoric ? 'プレミア' : '確定';
@@ -3643,14 +3810,14 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
       const lhCnt = document.getElementById('en-lh-cnt');
       const lhRem = document.getElementById('en-lh-rem');
       if (lhCnt) lhCnt.textContent = curLhShown;
-      if (lhRem) lhRem.textContent = winMaj ? `単独過半数(233)達成！` : `過半数まで ${233 - curLhShown} 議席不足（連立協議へ）`;
-      if (premEl && (winMaj || curLhShown >= 261)) {
+      if (lhRem) lhRem.textContent = winMaj ? `単独過半数(${lhMaj})達成！` : `過半数まで ${lhMaj - curLhShown} 議席不足（連立協議へ）`;
+      if (premEl && (winMaj || curLhShown >= lhAbs)) {
         premEl.classList.remove('hidden');
         if (isHistoric) premEl.classList.add('rainbow-premier');
-        premEl.textContent = curLhShown >= 261 ? '🏆 歴史的大勝・絶対安定多数(261)突破！！' : '🎉 第一段階クリア：衆議院単独過半数(233)達成！！';
+        premEl.textContent = curLhShown >= lhAbs ? `🏆 歴史的大勝・絶対安定多数(${lhAbs})突破！！` : `🎉 第一段階クリア：衆議院単独過半数(${lhMaj})達成！！`;
       }
       const hemi = document.getElementById('en-lh-hemi');
-      if (hemi && lowerData.allResults) hemi.innerHTML = renderHemicycleSVG(lowerData.allResults.map(r => ({ name: r.name, seats: r.smd + r.pr, color: r.color || G.color })), 465, 233, '衆院確定');
+      if (hemi && lowerData.allResults) hemi.innerHTML = renderHemicycleSVG(lowerData.allResults.map(r => ({ name: r.name, seats: r.smd + r.pr, color: r.color || G.color })), lhTot, lhMaj, '衆院確定');
       if (isDouble) BgmEngine.start('chance');
       waitMs = 820;
     } else if (st.kind === 'uh_mid' || st.kind === 'uh_pr') {
@@ -3666,9 +3833,9 @@ function runElectionNightShowModal({ title, tag, isDouble = false, lowerData = n
       if (st.kind === 'uh_pr' && premEl) {
         premEl.classList.remove('hidden');
         if (isDouble) {
-          const bothWin = lowerData.rulingTotal >= 233 && upperData.upperRuling >= 125;
+          const bothWin = lowerData.rulingTotal >= lhMaj && upperData.upperRuling >= 125;
           if (bothWin) premEl.classList.add('rainbow-premier');
-          premEl.textContent = bothWin ? '🏆 二段階大勝利：衆参両院で与党過半数制覇！！' : (lowerData.rulingTotal >= 233 ? '⚡ 衆院勝利・参院敗北：ねじれ国会へ！' : '📢 衆参両院の最終勢力が確定！');
+          premEl.textContent = bothWin ? '🏆 二段階大勝利：衆参両院で与党過半数制覇！！' : (lowerData.rulingTotal >= lhMaj ? '⚡ 衆院勝利・参院敗北：ねじれ国会へ！' : '📢 衆参両院の最終勢力が確定！');
         }
       }
       waitMs = st.kind === 'uh_pr' ? 850 : 480;
@@ -3744,8 +3911,9 @@ function formNpcCoalitionIfNeeded(pmPartyName, announce = true) {
   if (!G || pmPartyName === G.partyName) return;
   const pmOp = G.otherParties.find(o => o.name === pmPartyName);
   if (!pmOp) return;
+  const lhMaj = G.lowerMaj ?? 233;
   let curRuling = pmOp.seats + G.otherParties.filter(o => o.isRuling && o.name !== pmPartyName).reduce((a, b) => a + b.seats, 0);
-  if (curRuling >= 233) return;
+  if (curRuling >= lhMaj) return;
   const candidates = G.otherParties
     .filter(o => !o.isRuling && !o.isSingleLegend && o.name !== pmPartyName && o.seats >= 2)
     .map(o => ({ op: o, gap: Math.abs((o.ideoScore ?? 0) - (pmOp.ideoScore ?? 0)) }))
@@ -3753,7 +3921,7 @@ function formNpcCoalitionIfNeeded(pmPartyName, announce = true) {
     .sort((a, b) => (a.gap - b.gap) || (b.op.seats - a.op.seats));
   const joined = [];
   for (const c of candidates) {
-    if (curRuling >= 233) break;
+    if (curRuling >= lhMaj) break;
     c.op.isRuling = true;
     curRuling += c.op.seats;
     joined.push(c.op.name);
@@ -3791,7 +3959,7 @@ function triggerPMDesignationDrama() {
     return { isRegimeChange, surge: Number(surge.toFixed(1)) };
   }
 
-  if (top1.seats >= 233) {
+  if (top1.seats >= (G.lowerMaj ?? 233)) {
     setGovernment(top1.name, []);
     const { isRegimeChange, surge } = applyPostElectionApproval(top1.name);
     addRichNews(`【号外・首班指名】${top1.leader}氏（${top1.name}）が第1回投票で首相に指名！`, `単独過半数（${top1.seats}議席）で新内閣が発足し、${isRegimeChange ? '政権交代のご祝儀で' : '信任を受け'}内閣支持率が+${surge}%上昇した。`, ['政界新聞「期待と失望の分水嶺」'], 'special');
@@ -4199,7 +4367,8 @@ function nextTurn() {
     // Annual aging for all politicians (except 福岡9区 最強の無所属!)
     G.politicians.forEach(p => { p.age += 1; });
   }
-  G.turn += 1; G.ap = 3; G.electionCountdown -= 1; G.presCountdown -= 1; G.localVoteCountdown -= 1; G.leaderVoteCountdown -= 1;
+  G.turn += 1;
+  G.ap = 3 + (G.regime?.strongPM && G.isRuling && G.regime.pmParty === G.partyName ? 1 : 0) + (G.regime?.presidentialSystem && G.regime.presidentParty === G.partyName ? 1 : 0); G.electionCountdown -= 1; G.presCountdown -= 1; G.localVoteCountdown -= 1; G.leaderVoteCountdown -= 1;
   if (G.dissolveCooldown > 0) G.dissolveCooldown -= 1;
   if (G.pmHoneymoonCooldown > 0) G.pmHoneymoonCooldown -= 1;
   G.pmTenureMonths = (G.pmTenureMonths || 1) + 1;
@@ -4341,7 +4510,7 @@ function nextTurn() {
   if (!G.isRuling) {
     const db = ensureDietBill();
     const rSeats = G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
-    db.progress += (rSeats >= 233 ? 34 : 20);
+    db.progress += (rSeats >= (G.lowerMaj ?? 233) ? 34 : 20);
     if (db.progress >= 100) {
       const bSpend = Math.round(-db.fiscal);
       G.macro.spending = Math.max(40, G.macro.spending + bSpend * 0.35);
@@ -4419,6 +4588,13 @@ function nextTurn() {
 
   G.otherParties.forEach(op => { op.support = Math.max(0.6, Math.min(45, op.support + (rng() - 0.49) * 1.8)); });
   if ((G.seats >= 35 && G.factions.length === 1) || (G.seats >= 85 && G.factions.length === 2 && rng() < 0.4)) spawnNewFaction();
+  if ((G.darkRisk || 0) > 0 && rng() < (G.darkRisk / 220)) {
+    G.darkRisk = Math.max(0, G.darkRisk - 45);
+    G.legitimacy = Math.max(5, G.legitimacy - 14);
+    G.support = Math.max(1.0, G.support - 3.5);
+    if (G.isRuling) G.cabinetApproval = Math.max(10, (G.cabinetApproval ?? 40) - 6.0);
+    addRichNews(`【特別号外・黒い交際発覚】${G.partyName}のカルト・反社・汚職疑惑が一斉報道！`, `隠蔽されていた裏取引が白日の下に晒され、支持率と正統性が急落した。`, ['毎日朝刊「政界浄化を求める声」', 'SNS「#徹底追及」'], 'special');
+  }
   simulatePartyRealignment(false);
   if (!G.isRuling && G.regime?.pmParty && rng() < 0.35) formNpcCoalitionIfNeeded(G.regime.pmParty, true);
   maybeSpawnCharismaticFigure();
@@ -4435,7 +4611,7 @@ function nextTurn() {
   if (G.electionCountdown <= 0 && G.presCountdown <= 1) { G.isDoubleElectionPending = true; G.turnout = Math.min(82, G.turnout + 5.5); runElection(); return; }
   if (G.electionCountdown <= 0) { runElection(); return; }
   if (G.presCountdown <= 0 && G.electionCountdown <= 1) { G.isDoubleElectionPending = true; G.turnout = Math.min(82, G.turnout + 5.5); runElection(); return; }
-  if (G.presCountdown <= 0) { runUpperHouseElection(); return; }
+  if (!G.regime?.unicameral && G.presCountdown <= 0) { runUpperHouseElection(); return; }
   if (G.localVoteCountdown <= 0) { triggerLocalGovernorElection(); renderAll(); return; }
   if (G.leaderVoteCountdown <= 0) { runLeadershipVote(); return; }
 
@@ -4488,7 +4664,7 @@ function nextTurn() {
     }
     // 2. NPC Surprise Dissolution when favorable (奇襲解散・衆参ダブル選狙い含む)
     const snapProb = G.presCountdown <= 3 ? 0.28 : 0.14;
-    if (pmOp && G.dissolveCooldown <= 0 && G.electionCountdown >= 5 && (G.cabinetApproval ?? 40) >= 48 && (pmOp.support >= 25 || rulingNpcSeats >= 233) && rng() < snapProb) {
+    if (pmOp && G.dissolveCooldown <= 0 && G.electionCountdown >= 5 && (G.cabinetApproval ?? 40) >= 48 && (pmOp.support >= 25 || rulingNpcSeats >= (G.lowerMaj ?? 233)) && rng() < snapProb) {
       G.dissolveCooldown = 8;
       G.electionCountdown = 1;
       const isDoubleSnap = G.presCountdown <= 2;
@@ -4508,22 +4684,30 @@ function nextTurn() {
   if (G.isRuling && G.regime.pmParty === G.partyName && G.cabinetApproval < 22 && G.pmTenureMonths >= 6 && rng() < 0.25) {
     openReplacePMModal(true); renderAll(); return;
   }
-  if (G.isRuling && (G.cabinetApproval < 30 || G.seats + G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0) < 233) && rng() < 0.35) {
+  const ncCheck = computePureNoConfidenceVote(G);
+  if (G.isRuling && (G.cabinetApproval < 30 || ncCheck.rulingSeats < ncCheck.lhMaj) && rng() < 0.35) {
     const topOpp = [...G.otherParties].filter(o => !o.isRuling).sort((a, b) => b.seats - a.seats)[0];
-    const oppTotal = G.otherParties.filter(o => !o.isRuling).reduce((a, b) => a + b.seats, 0);
     SoundFX.play('crisis');
     openModal({
       tag: '緊急・野党が内閣不信任決議案を提出！', tagColor: 'text-rose-400',
       title: `${topOpp ? topOpp.name : '野党'}らが内閣不信任決議案を上程！`,
-      body: `<p>内閣支持率低迷を受け野党が勝負に出ました（野党系合計 ${oppTotal}議席）。どう迎え撃ちますか？</p>`,
+      body: `<p>不信任賛成見込 ${ncCheck.noConfYes}票 / 過半数 ${ncCheck.lhMaj}票（野党${ncCheck.oppSeats}・与党造反見込${ncCheck.rulingDefectors}）。憲法69条に基づき採決で迎え撃つか解散します。</p>`,
       actions: [
-        { label: '不信任案を採決で迎え撃つ (与党233以上なら否決)', style: 'bg-sky-600 text-white', onClick: () => {
+        { label: `不信任案を採決で迎え撃つ (過半数${ncCheck.lhMaj}未満なら否決)`, style: 'bg-sky-600 text-white', onClick: () => {
           closeModal();
-          const rSeats = G.seats + G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
-          if (rSeats >= 233) { G.cabinetApproval = Math.min(75, G.cabinetApproval + 1.5); toast('与党多数で不信任決議案を否決しました！', 'success'); renderAll(); }
+          const res = computePureNoConfidenceVote(G);
+          if (!res.passed) { G.cabinetApproval = Math.min(75, G.cabinetApproval + 1.5); toast(`賛成${res.noConfYes}票（必要${res.lhMaj}）で不信任決議案を否決しました！`, 'success'); renderAll(); }
           else {
-            addRichNews(`【特別号外・不信任可決】少数与党の弱みを突かれ不信任決議案が可決`, `衆議院は解散・総選挙へ突入する。`, ['日経新報「政権の命運を賭けた総選挙」'], 'special');
-            openSpecialNewsModal({ tag: '内閣不信任決議案 可決', headline: '与党過半数割れにより内閣不信任決議案が可決', lead: '衆議院は直ちに解散され、総選挙が実施される。', onConfirm: () => runElection() });
+            addRichNews(`【特別号外・不信任可決】賛成${res.noConfYes}票で内閣不信任決議案が可決！`, `与党過半数割れ・造反により可決され、憲法69条により解散または総辞職となる。`, ['日経新報「政権の命運を賭けた審判」'], 'special');
+            openModal({
+              tag: '憲法69条｜内閣不信任決議案 可決', tagColor: 'text-rose-400',
+              title: `内閣不信任決議案が可決（賛成 ${res.noConfYes} / ${res.lhMaj}票）`,
+              body: '<p>衆議院を解散して国民に信を問うか、内閣総辞職して首班指名へ進むか選択してください。</p>',
+              actions: [
+                { label: '衆議院を解散・総選挙へ', style: 'bg-rose-600 text-white font-bold', onClick: () => { closeModal(); runElection(); } },
+                { label: '内閣総辞職（首班指名選挙へ）', style: 'bg-sky-600 text-white', onClick: () => { closeModal(); triggerPMDesignationDrama(); } }
+              ]
+            });
           }
         }},
         { label: '売られた喧嘩を買い「受けて立つ解散」へ！', style: 'bg-rose-600 text-white font-bold', onClick: () => { closeModal(); addRichNews(`【解散総選挙】不信任案提出を受け、首相が衆議院解散を断行！`, `有権者に信を問う。`, ['毎日朝刊「解散風から一気決戦」'], 'crisis'); runElection(); } }
@@ -4715,8 +4899,38 @@ function triggerRandomEvent() {
   openModal({ tag: ev.tag, tagColor: ev.tagColor, title: ev.title, body: `<p>${ev.body}</p>`, actions: ev.actions.map(a => ({ label: a.label, style: a.style, onClick: () => { a.fn(); closeModal(); renderAll(); } })) });
 }
 
+function coordinateNpcOppositionUnification() {
+  if (!G || !G.isRuling) return;
+  const opps = G.otherParties.filter(o => !o.isRuling && !o.isSingleLegend && o.seats >= 5).sort((a, b) => b.seats - a.seats);
+  if (opps.length < 2) return;
+  const p1 = opps[0], p2 = opps.find(o => o.name !== p1.name && Math.abs((o.ideoScore ?? 0) - (p1.ideoScore ?? 0)) <= 50);
+  if (!p2 || rng() > 0.65) return;
+  let unified = 0;
+  G.districts.forEach(d => {
+    if (d.incumbentParty === G.partyName && d.npcNominated?.[p1.name] && d.npcNominated?.[p2.name] && unified < 35) {
+      if (rng() < 0.5) delete d.npcNominated[p2.name]; else delete d.npcNominated[p1.name];
+      unified++;
+    }
+  });
+  if (unified > 0) {
+    addRichNews(`【野党選挙協力】${p1.name}と${p2.name}が${unified}選挙区で候補者一本化！`, `与党現職の牙城を崩すため、野党側が激戦区での候補調整で合意した。`, ['毎日朝刊「与野党一騎打ちの構図へ」'], 'warn');
+  }
+}
 function runElection() {
+  coordinateNpcOppositionUnification();
   SoundFX.play('crisis');
+  const activeElecLimit = G.pendingElectoralReform ? G.pendingElectoralReform.smd : (G.smdSeatCap ?? 289);
+  const nomCnt = (G.districts || []).filter((d, idx) => idx < activeElecLimit && (G.pendingElectoralReform ? true : !d.disabled) && d.playerNominated).length;
+  const elecCost = nomCnt * 250;
+  if (G.funds >= elecCost) {
+    G.funds -= elecCost;
+    toast(`総選挙運動費（${nomCnt}区×250万 = ${elecCost.toLocaleString()}万円）を支出しました`, 'info');
+  } else {
+    G.funds = 0;
+    G.legitimacy = Math.max(10, G.legitimacy - 4);
+    G.support = Math.max(1.0, G.support - 1.5);
+    toast(`選挙資金不足により緊急借入（正統性-4 / 支持-1.5%）`, 'warn');
+  }
   const ci = getSeatForecast75CI();
   const happenings = [
     {
@@ -4754,8 +4968,26 @@ function finalizeElectionCount(exitCi) {
     G.wind = Math.max(-3.5, Math.min(3.5, G.wind + upsetDir * (2.0 + rng() * 1.4)));
     G.support = Math.max(1.0, G.support + upsetDir * (2.5 + rng() * 2.5));
   }
+  if (G.pendingElectoralReform) {
+    const ref = G.pendingElectoralReform;
+    G.lowerHouseTotal = ref.tot;
+    G.smdSeatCap = ref.smd;
+    G.prSeatCap = ref.pr;
+    G.lowerMaj = Math.floor(ref.tot / 2) + 1;
+    G.lowerSuper = Math.ceil((ref.tot * 2) / 3);
+    G.prThresholdPct = ref.thr || 0;
+    G.districts.forEach((d, idx) => { d.disabled = idx >= ref.smd; });
+    G.pendingElectoralReform = null;
+    addRichNews(`【新選挙制度適用】今回の総選挙より「${ref.label}」で実施`, `成立済みの定数・制度改正法に基づき新たな定数配分で開票が行われた。`, ['政界新聞「新制度初の審判」'], 'info');
+  }
   const results = simulate289AndPR(true), pRes = results[0], newSeats = pRes.smd + pRes.pr, diff = newSeats - prevSeats;
-  const ciObj = (typeof exitCi === 'object' && exitCi) ? exitCi : { low: newSeats - 10, high: newSeats + 10, mid: newSeats };
+  const curLhTot = G.lowerHouseTotal ?? 465;
+  const rawCi = (typeof exitCi === 'object' && exitCi) ? exitCi : { low: newSeats - 10, high: newSeats + 10, mid: newSeats };
+  const ciObj = {
+    low: Math.max(0, Math.min(curLhTot, rawCi.low)),
+    high: Math.max(0, Math.min(curLhTot, rawCi.high)),
+    mid: Math.max(0, Math.min(curLhTot, rawCi.mid))
+  };
   const isBigMiss = (newSeats < ciObj.low || newSeats > ciObj.high);
   const isHugeMiss = (newSeats < ciObj.low - 12 || newSeats > ciObj.high + 12);
   const leaderDist = G.districts.find(d => d.isLeaderDistrict);
@@ -4767,12 +4999,15 @@ function finalizeElectionCount(exitCi) {
   }
   const flippedKingdoms = G.districts.filter(d => d.coreTier === 'kingdom' && d.incumbentParty === G.partyName && d.coreParty !== G.partyName).map(d => d.name);
   const closeBattles = [...G.districts].filter(d => d.playerNominated).sort((a, b) => Math.abs(a.lastMargin || 0) - Math.abs(b.lastMargin || 0)).slice(0, 3);
+  const prRevivals = [...G.districts].filter(d => d.playerNominated && d.lastWinner !== G.partyName && (d.lastMargin || -99) > -10).sort((a, b) => (b.lastMargin || -99) - (a.lastMargin || -99)).slice(0, Math.min(3, pRes.pr));
+  prRevivals.forEach(d => { if (d.playerCandidate) d.playerCandidate.localTie = Math.min(99, (d.playerCandidate.localTie || 50) + 5); });
   G.seats = newSeats; G.electionCountdown = 24; G.dissolveCooldown = 6;
   G.otherParties.forEach(op => { const r = results.find(x => x.name === op.name); if (r) op.seats = r.smd + r.pr; });
   syncFactionSeats();
   G.electionStats.unshift({ date: `${G.year}/${G.month}`, type: '衆院選', result: `${newSeats}議席 (区${pRes.smd}+比${pRes.pr})`, support: G.support.toFixed(1), turnout: Math.round(G.turnout) });
-  addChronicle(`衆院選：${newSeats}議席獲得`, `小選挙区${pRes.smd}・比例${pRes.pr}議席（合計465厳密配分）。`);
-  addRichNews(`【号外・衆院選確定】${G.partyName}が${newSeats}議席（区${pRes.smd}・比${pRes.pr}）`, `投票率${Math.round(G.turnout)}%のもと全465議席が確定し、首班指名へ移る。`, [`政界新聞「${diff >= 0 ? '議席上積みに成功' : '厳しい審判、連立協議が焦点'}」`], 'special');
+  const lhTot = G.lowerHouseTotal || 465, lhMaj = G.lowerMaj || 233, smdCap = G.smdSeatCap ?? 289, prCap = G.prSeatCap ?? 176;
+  addChronicle(`衆院選：${newSeats}議席獲得`, `小選挙区${pRes.smd}・比例${pRes.pr}議席（合計${lhTot}厳密配分）。`);
+  addRichNews(`【号外・衆院選確定】${G.partyName}が${newSeats}議席（区${pRes.smd}・比${pRes.pr}）`, `投票率${Math.round(G.turnout)}%のもと全${lhTot}議席が確定し、首班指名へ移る。`, [`政界新聞「${diff >= 0 ? '議席上積みに成功' : '厳しい審判、連立協議が焦点'}」`], 'special');
 
   const isDouble = !!G.isDoubleElectionPending;
   G.isDoubleElectionPending = false;
@@ -4790,7 +5025,7 @@ function finalizeElectionCount(exitCi) {
   const tableRows = sortedRes.map(r => `<tr class="border-b border-slate-800"><td class="py-1.5 font-bold ${r.isPlayer ? 'text-sky-300' : 'text-slate-200'}">${r.name}</td><td class="py-1.5 text-right">${r.smd}</td><td class="py-1.5 text-right">${r.pr}</td><td class="py-1.5 text-right font-extrabold text-white">${r.smd + r.pr}</td></tr>`).join('');
   runElectionNightShowModal({
     title: isDouble ? '衆参同時選挙（ダブル選）開票速報' : '衆議院総選挙・開票速報',
-    tag: isDouble ? '開票速報センター｜衆参ダブル選' : '開票速報センター｜衆院465議席',
+    tag: isDouble ? '開票速報センター｜衆参ダブル選' : `開票速報センター｜衆院${lhTot}議席`,
     isDouble, lowerData, upperData: uhOut, prevSeats,
     onComplete: () => openModal({
     tag: `政界新聞 特別号外｜衆議院総選挙 開票速報（投票率 ${Math.round(G.turnout)}%）`, tagColor: diff >= 0 ? 'text-emerald-400' : 'text-amber-400',
@@ -4799,13 +5034,14 @@ function finalizeElectionCount(exitCi) {
       <div class="space-y-3">
         <div class="p-4 rounded-[3px] bg-slate-900 border-l-4 border-l-amber-400 border border-slate-700 space-y-2">
           <div class="flex items-baseline justify-between">
-            <span class="text-xs text-slate-400">全465議席（289小選挙区＋サン＝ラグ比例176）</span>
+            <span class="text-xs text-slate-400">全${lhTot}議席（${smdCap}小選挙区＋${G.prMethod === 'sainte_lague' ? 'サン=ラグ' : 'ドント式'}比例${prCap}）</span>
             <span class="text-2xl font-black ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${newSeats} 議席</span>
           </div>
-          <p class="text-xs text-slate-300">75%信頼区間予測 <strong>${ciObj.low}〜${ciObj.high}議席</strong> → 確定 <strong>${newSeats}議席</strong>（小選挙区 <strong>${pRes.smd}</strong> ／ 比例 <strong>${pRes.pr}</strong>）。${newSeats >= 233 ? '単独過半数（233）を確保！' : '単独過半数未達、連立協議へ。'}</p>
+          <p class="text-xs text-slate-300">75%信頼区間予測 <strong>${ciObj.low}〜${ciObj.high}議席</strong> → 確定 <strong>${newSeats}議席</strong>（小選挙区 <strong>${pRes.smd}</strong> ／ 比例 <strong>${pRes.pr}</strong>）。${newSeats >= lhMaj ? `単独過半数（${lhMaj}）を確保！` : '単独過半数未達、連立協議へ。'}</p>
           ${isBigMiss ? `<div class="text-[11px] px-2 py-1 rounded bg-rose-500/20 border border-rose-400/50 text-rose-200 font-bold">${isHugeMiss ? '大波乱・調査大外れ！！' : '予測外の結果！'} 75%信頼区間（${ciObj.low}〜${ciObj.high}）を${newSeats > ciObj.high ? '大きく上回る雪崩' : '大きく下回る失速'}となりました！</div>` : ''}
           ${flippedKingdoms.length ? `<div class="text-[11px] text-amber-300 font-bold">⚡ 鉄板王国陥落ドラマ：${flippedKingdoms.slice(0, 3).join('・')}で歴史的番狂わせ！</div>` : ''}
           <div class="text-[11px] text-slate-400">注目接戦区：${closeBattles.map(cb => `${cb.name}(${cb.lastWinner === G.partyName ? '当選' : '惜敗'} ${cb.lastMargin >= 0 ? '+' : ''}${cb.lastMargin}pt)`).join(' ／ ')}</div>
+          ${prRevivals.length ? `<div class="text-[11px] text-[#7fae6a]">♻ 惜敗率による比例復活：${prRevivals.map(r => `${r.name}(${r.playerCandidate?.name || '候補'})`).join('・')}</div>` : ''}
         </div>
         <table class="w-full text-xs text-left">
           <thead class="text-slate-400 border-b border-slate-700"><tr><th class="py-1">政党名</th><th class="py-1 text-right">小選挙区</th><th class="py-1 text-right">比例</th><th class="py-1 text-right">合計</th></tr></thead>
@@ -4931,6 +5167,7 @@ window.onload = () => {
   }
   document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
+  document.getElementById('poll-outlet-select')?.addEventListener('change', renderPoll100);
   document.getElementById('law-cat-filter').addEventListener('change', renderActionTab);
   document.getElementById('law-sort')?.addEventListener('change', renderActionTab);
   document.querySelectorAll('.mob-tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -4948,6 +5185,80 @@ window.onload = () => {
     if (G.funds < 450) return toast('党資金450万が不足しています', 'warn');
     G.funds -= 450; G.candidates = Math.min(289, G.candidates + 15);
     SoundFX.play('fanfare'); toast(`公認候補枠を+15名拡大しました（上限 ${G.candidates}名）`, 'success'); renderAll();
+  });
+
+
+  document.getElementById('dark-cult-btn')?.addEventListener('click', () => {
+    if (G.ap <= 0) return toast('政治資本が不足しています', 'warn');
+    G.ap -= 1; G.funds += 2500; G.coreBase = Math.min(35, (G.coreBase || 4) + 1.6);
+    G.darkRisk = Math.min(100, (G.darkRisk || 0) + 28);
+    [...G.districts].filter(d => d.playerNominated).slice(0, 5).forEach(d => { d.playerBoost += 16; });
+    addRichNews(`【水面下の組織動員】${G.partyName}陣営に宗教団体の支援部隊が合流との噂`, `党資金2,500万と組織票を確保した一方、政教分離を巡る火種を抱えた。`, ['週刊文春「宗教票と裏協定」'], 'warn');
+    renderAll();
+  });
+  document.getElementById('dark-yakuza-btn')?.addEventListener('click', () => {
+    if (G.ap <= 0) return toast('政治資本が不足しています', 'warn');
+    G.ap -= 1; G.funds += 4500;
+    G.darkRisk = Math.min(100, (G.darkRisk || 0) + 35);
+    const rival = [...G.otherParties].sort((a, b) => b.support - a.support)[0];
+    if (rival) rival.support = Math.max(1, rival.support - 4.0);
+    addRichNews(`【闇の資金ルート】${G.partyName}周辺に反社会的勢力からの裏資金疑惑`, `対立党へのネガティブ工作と引き換えに巨額資金が流入した。`, ['SNS「#黒い交際」'], 'crisis');
+    renderAll();
+  });
+  document.getElementById('dark-covert-btn')?.addEventListener('click', () => {
+    if (G.ap <= 0 || G.funds < 2000) return toast('政治資本または資金2,000万が不足しています', 'warn');
+    G.ap -= 1; G.funds -= 2000;
+    if (rng() < 0.65) {
+      const rival = [...G.otherParties].sort((a, b) => b.support - a.support)[0];
+      if (rival) rival.support = Math.max(1, rival.support - 3.5);
+      if (!G.isRuling) G.cabinetApproval = Math.max(12, (G.cabinetApproval ?? 40) - 3.5);
+      toast('工作活動が成功し、敵対勢力の支持を削りました', 'success');
+    } else {
+      G.legitimacy = Math.max(5, G.legitimacy - 12);
+      addRichNews(`【工作露見】${G.partyName}の秘密工作が発覚し正統性が暴落！`, `官庁・他党への不正工作が報道され批判が殺到。`, ['毎日朝刊「民主主義への背信」'], 'crisis');
+    }
+    renderAll();
+  });
+  document.getElementById('dark-graft-btn')?.addEventListener('click', () => {
+    if (!G.isRuling) return toast('大型汚職・利権還流は与党時のみ実行可能です', 'warn');
+    if (G.ap <= 0) return toast('政治資本が不足しています', 'warn');
+    G.ap -= 1; G.funds += 7500;
+    G.legitimacy = Math.max(5, G.legitimacy - 10);
+    G.darkRisk = Math.min(100, (G.darkRisk || 0) + 42);
+    toast('利権還流により7,500万円を確保（露見・特捜捜査リスク急増！）', 'warn');
+    renderAll();
+  });
+
+
+  const syncSlLabels = () => {
+    const tot = Number(document.getElementById('sl-total-seats')?.value || 465);
+    const ratio = Number(document.getElementById('sl-smd-ratio')?.value || 62);
+    const thr = Number(document.getElementById('sl-pr-thresh')?.value || 0);
+    const smd = Math.min(289, Math.round(tot * (ratio / 100)));
+    const elT = document.getElementById('sl-total-val'), elS = document.getElementById('sl-smd-val'), elTh = document.getElementById('sl-thresh-val');
+    if (elT) elT.textContent = `${tot}議席`;
+    if (elS) elS.textContent = `${ratio}% (${smd}区 / 比${Math.max(0, tot - smd)})`;
+    if (elTh) elTh.textContent = thr === 0 ? '0% (制限なし)' : `${thr}%未満切捨`;
+  };
+  ['sl-total-seats', 'sl-smd-ratio', 'sl-pr-thresh'].forEach(id => document.getElementById(id)?.addEventListener('input', syncSlLabels));
+  document.getElementById('apply-electoral-sliders-btn')?.addEventListener('click', () => {
+    if (!G.isRuling) return toast('与党時のみ政府法案として提出できます', 'warn');
+    if (G.ap <= 0) return toast('政治資本が不足しています', 'warn');
+    ensureExtendedSystems();
+    const tot = Number(document.getElementById('sl-total-seats')?.value || 465);
+    const ratio = Number(document.getElementById('sl-smd-ratio')?.value || 62);
+    const thr = Number(document.getElementById('sl-pr-thresh')?.value || 0);
+    const smd = Math.min(289, Math.round(tot * (ratio / 100)));
+    const pr = Math.max(0, tot - smd);
+    const customBill = {
+      id: 'custom_elec_reform', cat: 'env',
+      name: `選挙制度・定数改定法案（衆院${tot}・区${smd}/比${pr}・閾値${thr}%）`,
+      fiscal: 0, gdp: 0, inf: 0, unemp: 0, support: 0.4,
+      isConstitutional: false, favStance: ['徹底行革', '規制緩和'], hateStance: ['地方'],
+      customReform: { tot, smd, pr, thr }
+    };
+    startVic3BillDeliberation(customBill, 1.0, 0, true);
+    document.querySelector('.tab-btn[data-tab="action"]')?.click();
   });
 
   document.getElementById('toggle-whip-btn').addEventListener('click', () => { G.whipStrict = !G.whipStrict; toast(G.whipStrict ? '党議拘束を厳格化しました' : '党議拘束を緩和しました（造反増・不満減）', 'info'); renderAll(); });
@@ -5007,8 +5318,8 @@ window.onload = () => {
   });
 
   document.getElementById('upper-campaign-btn').addEventListener('click', () => {
-    if (G.ap <= 0 || G.funds < 300) return toast('行動回数または資金300万が不足しています', 'warn');
-    G.ap -= 1; G.funds -= 300; G.upperBoost = (G.upperBoost || 0) + 8;
+    if (G.ap <= 0 || G.funds < 1500) return toast('行動回数または資金1,500万が不足しています', 'warn');
+    G.ap -= 1; G.funds -= 1500; G.upperBoost = (G.upperBoost || 0) + 8;
     SoundFX.play('click'); toast('参院選1人区・全国比例のテコ入れを実施しました！', 'success'); renderAll();
   });
 
@@ -5113,7 +5424,7 @@ window.onload = () => {
     if (G.isRuling || G.ap <= 0) return toast('野党かつ行動回数が必要です', 'warn');
     const db = ensureDietBill();
     const rSeats = G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0);
-    const hasLeverage = rSeats < 233 || db.stalledTurns >= 1 || G.seats >= 40;
+    const hasLeverage = rSeats < (G.lowerMaj ?? 233) || db.stalledTurns >= 1 || G.seats >= 40;
     if (!hasLeverage) return toast('与党に修正を飲ませるには、少数与党状態か審議遅延（1回以上）が必要です', 'warn');
     openModal({
       tag: '国対・キャスティングボート修正協議', tagColor: 'text-emerald-400',
@@ -5140,14 +5451,25 @@ window.onload = () => {
   });
 
   document.getElementById('opp-noconfidence-btn').addEventListener('click', () => {
-    if (G.isRuling || G.ap <= 0) return toast('実行できません', 'warn'); G.ap -= 1; SoundFX.play('crisis');
-    const rulingSeats = G.otherParties.filter(o => o.isRuling).reduce((a, b) => a + b.seats, 0), friendlyOpp = G.otherParties.filter(o => !o.isRuling && (o.relation >= 50 || o.inAlliance)).reduce((a, b) => a + b.seats, 0);
-    if (rulingSeats < 233 || (G.seats + friendlyOpp) >= 233 || ((G.cabinetApproval ?? 40) < 28 && rng() < 0.55)) {
-      addRichNews(`【特別号外・不信任可決】内閣不信任決議案が可決、衆院解散へ`, `内閣支持率（${(G.cabinetApproval ?? 40).toFixed(1)}%）の低迷を受け衆議院は解散・総選挙に突入する。`, ['日経新報「政権の命運を賭けた戦い」'], 'special');
-      openSpecialNewsModal({ tag: '内閣不信任決議案 可決', headline: '内閣不信任決議案が衆議院本会議で可決された', lead: '内閣は総辞職か衆議院解散を迫られ、直ちに総選挙の審判を仰ぐこととなった。', onConfirm: () => runElection() });
+    if (G.isRuling || G.ap <= 0) return toast('実行できません', 'warn');
+    G.ap -= 1; SoundFX.play('crisis');
+    const res = computePureNoConfidenceVote(G);
+    if (res.passed) {
+      const npcDissolves = rng() < 0.72;
+      addRichNews(`【特別号外・不信任可決】賛成${res.noConfYes}票（必要${res.lhMaj}票）で内閣不信任決議案が可決！`, `与党造反${res.rulingDefectors}票を含め過半数を制し、与党内閣は${npcDissolves ? '衆議院解散' : '内閣総辞職'}を選択した。`, ['日経新報「憲法69条に基づく政局決戦」'], 'special');
+      openSpecialNewsModal({
+        tag: '憲法69条｜内閣不信任決議案 可決',
+        headline: `内閣不信任決議案が可決（賛成 ${res.noConfYes} / ${res.lhMaj}票）`,
+        lead: npcDissolves ? `${G.regime.pmParty}内閣は衆議院解散を選択！直ちに総選挙へ突入します。` : `${G.regime.pmParty}内閣は総辞職を選択！直ちに首班指名選挙へ移行します。`,
+        onConfirm: () => { if (npcDissolves) runElection(); else triggerPMDesignationDrama(); }
+      });
       return;
+    } else {
+      G.electionCountdown = Math.max(1, G.electionCountdown - 2);
+      G.cabinetApproval = Math.max(12, (G.cabinetApproval ?? 40) - 2.0);
+      toast(`賛成${res.noConfYes}票（過半数${res.lhMaj}に届かず）で否決（内閣支持-2%・選挙2ヶ月短縮）`, 'warn');
+      renderAll();
     }
-    else { G.electionCountdown = Math.max(1, G.electionCountdown - 3); G.cabinetApproval = Math.max(12, (G.cabinetApproval ?? 40) - 2.0); toast('与党多数で不信任案は否決されました（内閣支持-2%・選挙3ヶ月短縮）', 'warn'); renderAll(); }
   });
 
   document.querySelectorAll('.stat-help-btn').forEach(b => b.addEventListener('click', () => openStatHelpModal(b.dataset.stathelp)));
